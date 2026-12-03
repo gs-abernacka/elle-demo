@@ -15,7 +15,7 @@
   })();
 </script>
 </head>
-<body>
+<body data-screen="matters">
 <div class="app app-shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html" title="Elle">
@@ -75,137 +75,46 @@
       </div>
     </div>
 
-    <div class="main-inner" style="max-width: 78%; margin: 0 auto; padding: 20px 40px 60px 40px;">
-    <div class="product-hero">
-      <div class="product-hero-body">
+    <div class="main-inner" style="max-width: 90%; margin: 0 auto; padding: 20px 40px 60px 40px;">
+    <div class="product-hero" style="margin-bottom:32px">
+      <div class="product-hero-body" style="flex:1; min-width:0;">
         <h1 class="serif" style="font-size:28px; font-weight:600;">Matters</h1>
-        <p>Every matter in one place &mdash; deadlines, documents, and Elle&rsquo;s work product, organized by client and practice area.</p>
-        <div style="display:flex; gap:10px;"><a class="btn btn-primary" href="counsel.html">Open a matter in Counsel</a><a class="btn" href="assistant.html">Ask Elle about a matter</a></div>
+        <p>Every matter, briefed daily by Elle &mdash; status, risks, deadlines, and the work already in motion.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;"><a class="btn btn-primary" href="#" data-modal="newMatter">New matter</a><a class="btn" href="assistant.html">Open Assistant</a></div><div class="ai-sum" id="mSummary" aria-live="polite"></div>
       </div>
-    </div>
-    <div class="stat-grid">
-      <section class="card"><div class="stat-value">24<span class="pill-up">&uarr; 3 this month</span></div><div class="stat-label">Open matters</div></section>
-      <section class="card"><div class="stat-value">6<span class="pill-flag">2 critical</span></div><div class="stat-label">Deadlines in the next 7 days</div></section>
-      <section class="card"><div class="stat-value">9<span class="pill-flag">Needs attention</span></div><div class="stat-label">Work product awaiting your review</div></section>
-      <section class="card"><div class="stat-value">41<span class="pill-up">&uarr; 12</span></div><div class="stat-label">Documents prepared by Elle this week</div></section>
     </div>
 
-    <section class="card" style="margin-bottom: 24px;">
-      <div class="toolbar-row">
-        <label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search matters, clients, or leads" aria-label="Search matters, clients, or leads"></label>
-        <div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="litigation">Litigation</button><button class="" data-filter="commercial">Commercial</button><button class="" data-filter="regulatory">Regulatory</button><button class="" data-filter="ip">IP</button></div>
+    <form class="ask-bar" autocomplete="off">
+      <div class="assistant-composer-wrap ask-bar-wrap">
+        <div class="ask-bar-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><input type="text" placeholder="Ask about any matter, deadline or risk&hellip;" aria-label="Ask about any matter, deadline or risk&hellip;"><button type="submit" class="btn-enable ask-bar-btn">Ask Elle <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 12H5m8 6s6-4.419 6-6s-6-6-6-6"/></svg></button></div>
       </div>
+      <div class="ask-sources-row"><button type="button" class="ask-source-chip">Which matters have deadlines this week?</button><button type="button" class="ask-source-chip">What changed on Bruiser Capital since Friday?</button><button type="button" class="ask-source-chip">Show matters with open risk flags</button></div>
+    </form>
+
+    <div class="stat-grid" id="mStats"></div>
+    <div class="workspace-grid">
+      <section class="card"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Needs your decision</h3><p class="card-subtitle">Elle prepared each of these — you approve</p></div></div><div id="mDecisions"></div></section>
+      <section class="card"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Elle at work</h3><p class="card-subtitle">Agents running across your matters</p></div></div><div id="mActivity"></div></section>
+    </div>
+    <section class="card" style="margin-bottom: 24px;">
+      <div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">All matters</h3></div></div>
+      <div class="toolbar-row" style="margin-top:14px;"><label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search matters, clients or leads" aria-label="Search matters, clients or leads"></label><div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="litigation">Litigation</button><button class="" data-filter="commercial">Commercial</button><button class="" data-filter="regulatory">Regulatory</button><button class="" data-filter="ip">IP</button></div></div>
       <div style="overflow-x:auto;">
-        <table class="tabular-review">
-          <thead><tr><th>Matter</th><th>Lead</th><th>Status</th><th>Next deadline</th></tr></thead>
-          <tbody>
-            <tr data-filter-item data-group="litigation" data-href="counsel.html">
-              <td><div class="cell-strong">Bruiser Capital v. Reese Inc.</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Bruiser Capital &middot; Litigation</div></td>
-              <td>Sonia Roop</td>
-              <td><span class="status-pill is-pending">Discovery</span></td><td class="cell-muted">Oct 4</td>
-            </tr>
-            <tr data-filter-item data-group="litigation" data-href="counsel.html">
-              <td><div class="cell-strong">Callahan &amp; Cross v. Windham Legal Group</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Callahan &amp; Cross &middot; Litigation</div></td>
-              <td>Sarah Miller</td>
-              <td><span class="status-pill is-review">Briefing</span></td><td class="cell-muted">Oct 11</td>
-            </tr>
-            <tr data-filter-item data-group="ip" data-href="counsel.html">
-              <td><div class="cell-strong">Delta Biosciences &mdash; IP Dispute</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Delta Biosciences &middot; IP</div></td>
-              <td>Sarah Huntington</td>
-              <td><span class="status-pill is-pending">Discovery</span></td><td class="cell-muted">Nov 1</td>
-            </tr>
-            <tr data-filter-item data-group="regulatory" data-href="counsel.html">
-              <td><div class="cell-strong">Huntington Industries &mdash; Compliance Inquiry</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Huntington Industries &middot; Regulatory</div></td>
-              <td>Diane Stromwell</td>
-              <td><span class="status-pill is-active">Trial prep</span></td><td class="cell-muted">Oct 20</td>
-            </tr>
-            <tr data-filter-item data-group="commercial" data-href="contracts.html">
-              <td><div class="cell-strong">MSA Renewal</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Chutney Beauty Supply &middot; Commercial</div></td>
-              <td>Margot Sinclair</td>
-              <td><span class="status-pill is-pending">Redlining</span></td><td class="cell-muted">Oct 2</td>
-            </tr>
-            <tr data-filter-item data-group="commercial" data-href="contracts.html">
-              <td><div class="cell-strong">Credit Agreement</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Bruiser Capital &middot; Commercial</div></td>
-              <td>Margot Sinclair</td>
-              <td><span class="status-pill is-review">Risk review</span></td><td class="cell-muted">Oct 5</td>
-            </tr>
-            <tr data-filter-item data-group="commercial" data-href="contracts.html">
-              <td><div class="cell-strong">Licensing Agreement</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Windham Legal Group &middot; Commercial</div></td>
-              <td>Margot Sinclair</td>
-              <td><span class="status-pill is-pending">Term extraction</span></td><td class="cell-muted">Oct 8</td>
-            </tr>
-            <tr data-filter-item data-group="commercial" data-href="contracts.html">
-              <td><div class="cell-strong">NDA</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Delta Biosciences &middot; Commercial</div></td>
-              <td>Enid Hoopes</td>
-              <td><span class="status-pill is-active">Executed</span></td><td class="cell-muted">Sep 19</td>
-            </tr>
-          </tbody>
+        <table class="tabular-review wrap-cells">
+          <thead><tr><th>Matter</th><th>Elle’s summary</th><th>Status</th><th>Next deadline</th></tr></thead>
+          <tbody id="mRows"></tbody>
         </table>
       </div>
-      <p class="empty-note">No matters match your search.</p>
+      <p class="empty-note" id="mEmpty">No matters match your search.</p>
     </section>
-
-    <div class="workspace-grid">
-      <section class="card">
-        <div class="legend-row" style="margin-bottom: 4px;"><h3 class="card-title">Upcoming deadlines</h3></div>
-        <div>
-          <div class="deadline-item"><div class="deadline-date"><span class="d serif">2</span><span class="m">Oct</span></div><div><div class="deadline-title">MSA Renewal &mdash; redlines ready</div><div class="deadline-matter">Chutney Beauty Supply</div></div></div>
-          <div class="deadline-item"><div class="deadline-date"><span class="d serif">4</span><span class="m">Oct</span></div><div><div class="deadline-title">Discovery responses due</div><div class="deadline-matter">Bruiser Capital v. Reese Inc.</div></div></div>
-          <div class="deadline-item"><div class="deadline-date"><span class="d serif">11</span><span class="m">Oct</span></div><div><div class="deadline-title">Motion to compel &mdash; draft due</div><div class="deadline-matter">Callahan &amp; Cross</div></div></div>
-          <div class="deadline-item"><div class="deadline-date"><span class="d serif">20</span><span class="m">Oct</span></div><div><div class="deadline-title">Chronology due for trial prep</div><div class="deadline-matter">Huntington Industries</div></div></div>
-        </div>
-      </section>
-      <section class="card">
-        <div class="legend-row" style="margin-bottom: 4px;"><h3 class="card-title">Recently active</h3></div>
-        <div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Case Chronology.docx</div><div class="doc-meta">Bruiser Capital v. Reese Inc.</div></div><span class="doc-time">2h ago</span></div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Issues List &amp; Precedent Memo.docx</div><div class="doc-meta">Callahan &amp; Cross</div></div><span class="doc-time">Yesterday</span></div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Credit Agreement Risk Summary.pdf</div><div class="doc-meta">Bruiser Capital</div></div><span class="doc-time">Yesterday</span></div>
-        </div>
-      </section>
-    </div>
 
     </div>
   </main>
 </div>
 
 <script src="theme.js"></script>
-<script>
-(function () {
-  var tabs = document.querySelectorAll('.range-tabs button[data-filter]');
-  var input = document.querySelector('.search-field input');
-  var items = document.querySelectorAll('[data-filter-item]');
-  var empty = document.querySelector('.empty-note');
-  var current = 'all';
-  function apply() {
-    var q = (input ? input.value : '').trim().toLowerCase();
-    var shown = 0;
-    items.forEach(function (el) {
-      var ok = (current === 'all' || el.getAttribute('data-group') === current) &&
-               (!q || el.textContent.toLowerCase().indexOf(q) > -1);
-      el.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-    });
-    if (empty) empty.classList.toggle('show', shown === 0);
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.remove('active'); });
-      t.classList.add('active');
-      current = t.getAttribute('data-filter');
-      apply();
-    });
-  });
-  if (input) input.addEventListener('input', apply);
-  document.querySelectorAll('tr[data-href]').forEach(function (r) {
-    r.addEventListener('click', function () { location.href = r.getAttribute('data-href'); });
-  });
-  document.querySelectorAll('.switch').forEach(function (s) {
-    s.addEventListener('click', function () {
-      s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    });
-  });
-})();
-</script>
+<script src="elle-data.js"></script>
+<script src="elle-ui.js"></script>
+<script src="elle-screens.js"></script>
 </body>
 </html>

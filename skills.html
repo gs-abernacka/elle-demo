@@ -15,7 +15,7 @@
   })();
 </script>
 </head>
-<body>
+<body data-screen="skills">
 <div class="app app-shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html" title="Elle">
@@ -75,119 +75,39 @@
       </div>
     </div>
 
-    <div class="main-inner" style="max-width: 78%; margin: 0 auto; padding: 20px 40px 60px 40px;">
+    <div class="main-inner" style="max-width: 90%; margin: 0 auto; padding: 20px 40px 60px 40px;">
     <div class="product-hero">
-      <div class="product-hero-body">
+      <div class="product-hero-body" style="flex:1; min-width:0;">
         <h1 class="serif" style="font-size:28px; font-weight:600;">Skills</h1>
-        <p>Package your firm&rsquo;s best workflows &mdash; playbooks, checklists, and house style &mdash; so Elle runs them the same way every time.</p>
-        <div style="display:flex; gap:10px;"><a class="btn btn-primary" href="assistant.html">Try a skill in Assistant</a><a class="btn" href="course.html?item=administrator-series">How skills work</a></div>
+        <p>Teach Elle how your firm works. Describe a workflow in plain language and Elle turns it into a skill your whole team can run.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;"><a class="btn btn-primary" href="#" data-modal="builder">Create a skill</a><a class="btn" href="#" data-modal="templates">Browse templates</a></div>
       </div>
-    </div>
-    <div class="stat-grid">
-      <section class="card"><div class="stat-value">14<span class="pill-up">&uarr; 2</span></div><div class="stat-label">Skills enabled for your team</div></section>
-      <section class="card"><div class="stat-value">1,284<span class="pill-up">&uarr; 18%</span></div><div class="stat-label">Skill runs this month</div></section>
-      <section class="card"><div class="stat-value">6.4 hrs<span class="pill-up">Saved</span></div><div class="stat-label">Average time saved per attorney, weekly</div></section>
-      <section class="card"><div class="stat-value">3<span class="pill-flag">Pending</span></div><div class="stat-label">Skills awaiting approval</div></section>
     </div>
 
-    <div class="toolbar-row">
-      <label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search skills" aria-label="Search skills"></label>
-      <div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="firm">Firm</button><button class="" data-filter="builtin">Built-in</button><button class="" data-filter="shared">Shared with me</button></div>
-    </div>
-    <div class="skill-grid">
-      <div class="skill-card" data-filter-item data-group="firm">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">NDA Review</div><button class="switch" role="switch" aria-checked="true" aria-label="Enable NDA Review"></button></div>
-        <p class="skill-desc">Checks an NDA against the firm playbook and proposes fallback language for every deviation.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Firm skill</span> &nbsp;Used 128 times &middot; Margot Sinclair</span><a href="assistant.html">Run skill &rarr;</a></div>
+    <form class="ask-bar" autocomplete="off">
+      <div class="assistant-composer-wrap ask-bar-wrap">
+        <div class="ask-bar-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><input type="text" placeholder="Describe a workflow, e.g. “Check every new NDA against our playbook&hellip;”" aria-label="Describe a workflow, e.g. “Check every new NDA against our playbook&hellip;”"><button type="submit" class="btn-enable ask-bar-btn">Build with Elle <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 12H5m8 6s6-4.419 6-6s-6-6-6-6"/></svg></button></div>
       </div>
-      <div class="skill-card" data-filter-item data-group="firm">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Contract Redline vs. Playbook</div><button class="switch" role="switch" aria-checked="true" aria-label="Enable Contract Redline vs. Playbook"></button></div>
-        <p class="skill-desc">Redlines any agreement to the firm&rsquo;s approved positions and explains each change.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Firm skill</span> &nbsp;Used 214 times &middot; Margot Sinclair</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-      <div class="skill-card" data-filter-item data-group="firm">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Discovery Response Drafter</div><button class="switch" role="switch" aria-checked="true" aria-label="Enable Discovery Response Drafter"></button></div>
-        <p class="skill-desc">Drafts objections and responses to requests for production in the firm&rsquo;s house style.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Firm skill</span> &nbsp;Used 63 times &middot; Sonia Roop</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-      <div class="skill-card" data-filter-item data-group="firm">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Privilege Log Builder</div><button class="switch" role="switch" aria-checked="false" aria-label="Enable Privilege Log Builder"></button></div>
-        <p class="skill-desc">Flags privileged documents and drafts log entries in the court&rsquo;s required format.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Firm skill</span> &nbsp;Used 41 times &middot; Sonia Roop</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-      <div class="skill-card" data-filter-item data-group="builtin">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Case Chronology Builder</div><button class="switch" role="switch" aria-checked="true" aria-label="Enable Case Chronology Builder"></button></div>
-        <p class="skill-desc">Builds a sourced timeline of events from a set of documents, with a cite for every entry.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Built-in</span> &nbsp;Used 97 times &middot; Elle</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-      <div class="skill-card" data-filter-item data-group="builtin">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Deposition Summary</div><button class="switch" role="switch" aria-checked="true" aria-label="Enable Deposition Summary"></button></div>
-        <p class="skill-desc">Summarizes testimony by topic with page-and-line citations and flags inconsistencies.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Built-in</span> &nbsp;Used 52 times &middot; Elle</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-      <div class="skill-card" data-filter-item data-group="builtin">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Citation Check</div><button class="switch" role="switch" aria-checked="false" aria-label="Enable Citation Check"></button></div>
-        <p class="skill-desc">Verifies every cite in a brief and flags overruled or superseded authority.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Built-in</span> &nbsp;Used 76 times &middot; Elle</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-      <div class="skill-card" data-filter-item data-group="shared">
-        <div class="skill-card-head"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div class="title">Client Alert Writer</div><button class="switch" role="switch" aria-checked="true" aria-label="Enable Client Alert Writer"></button></div>
-        <p class="skill-desc">Turns a regulatory update into a client-ready alert in the firm&rsquo;s voice.</p>
-        <div class="skill-foot"><span><span class="badge-soft">Shared with me</span> &nbsp;Shared by Diane Stromwell</span><a href="assistant.html">Run skill &rarr;</a></div>
-      </div>
-    </div>
-    <p class="empty-note">No skills match your search.</p>
+      <div class="ask-sources-row"><button type="button" class="ask-source-chip" data-prompt="Every time we get an NDA, check it against our playbook, flag anything non-standard, and draft fallback language.">Check every new NDA against our playbook</button><button type="button" class="ask-source-chip" data-prompt="Read a deposition transcript, group testimony by topic with page and line cites, and flag inconsistent statements.">Summarize a deposition by topic</button><button type="button" class="ask-source-chip" data-prompt="Read a regulatory update, identify which clients are affected, and draft a client alert in our voice with recommended actions.">Draft a client alert from an update</button></div>
+    </form>
 
-    <section class="card" style="margin-bottom: 20px;">
-      <div class="legend-row" style="margin-bottom: 4px;"><h3 class="card-title">Recently run</h3></div>
-      <div>
-        <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">NDA Review &mdash; Delta Biosciences NDA</div><div class="doc-meta">Sarah Huntington &middot; 2 deviations flagged</div></div><span class="doc-time">1h ago</span></div>
-        <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Case Chronology Builder &mdash; Bruiser Capital v. Reese Inc.</div><div class="doc-meta">Sonia Roop &middot; 214 entries from 1,126 documents</div></div><span class="doc-time">Yesterday</span></div>
-        <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Contract Redline vs. Playbook &mdash; MSA Renewal</div><div class="doc-meta">Margot Sinclair &middot; 9 changes proposed</div></div><span class="doc-time">Sep 27</span></div>
-      </div>
-    </section>
+    <div class="stat-grid" id="sStats"></div>
+    <section class="card" style="margin-bottom: 24px;"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Elle noticed</h3><p class="card-subtitle">Repeated workflows worth turning into skills</p></div></div><div id="sSuggest"></div></section>
+    <div class="toolbar-row"><label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search skills" aria-label="Search skills"></label><div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="firm">Firm</button><button class="" data-filter="builtin">Built-in</button><button class="" data-filter="shared">Shared with me</button></div></div>
+    <div class="skill-grid" id="sGrid"></div>
+    <p class="empty-note" id="sEmpty">No skills match your search.</p>
+    <div class="workspace-grid">
+      <section class="card"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Runs automatically</h3><p class="card-subtitle">Skills that start when something happens</p></div></div><div id="sAuto"></div></section>
+      <section class="card"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Recently run</h3></div></div><div id="sRecent"></div></section>
+    </div>
 
     </div>
   </main>
 </div>
 
 <script src="theme.js"></script>
-<script>
-(function () {
-  var tabs = document.querySelectorAll('.range-tabs button[data-filter]');
-  var input = document.querySelector('.search-field input');
-  var items = document.querySelectorAll('[data-filter-item]');
-  var empty = document.querySelector('.empty-note');
-  var current = 'all';
-  function apply() {
-    var q = (input ? input.value : '').trim().toLowerCase();
-    var shown = 0;
-    items.forEach(function (el) {
-      var ok = (current === 'all' || el.getAttribute('data-group') === current) &&
-               (!q || el.textContent.toLowerCase().indexOf(q) > -1);
-      el.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-    });
-    if (empty) empty.classList.toggle('show', shown === 0);
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.remove('active'); });
-      t.classList.add('active');
-      current = t.getAttribute('data-filter');
-      apply();
-    });
-  });
-  if (input) input.addEventListener('input', apply);
-  document.querySelectorAll('tr[data-href]').forEach(function (r) {
-    r.addEventListener('click', function () { location.href = r.getAttribute('data-href'); });
-  });
-  document.querySelectorAll('.switch').forEach(function (s) {
-    s.addEventListener('click', function () {
-      s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    });
-  });
-})();
-</script>
+<script src="elle-data.js"></script>
+<script src="elle-ui.js"></script>
+<script src="elle-screens.js"></script>
 </body>
 </html>

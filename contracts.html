@@ -82,7 +82,7 @@
         <h1 class="serif" style="font-size:28px; font-weight:600;">Elle Contracts</h1>
         <p>Draft, redline, and manage agreements against your firm&rsquo;s playbook &mdash; from first draft to executed contract, without leaving Elle.</p>
         <div style="display:flex; gap:10px;">
-          <a class="btn btn-primary" href="#">Start a redline</a>
+          <a class="btn btn-primary" href="#" data-modal="run:redline">Start a redline</a>
           <a class="btn" href="course.html?item=administrator-series">See how it works</a>
         </div>
       </div>
@@ -247,7 +247,7 @@
       <section class="card">
         <div class="legend-row" style="margin-bottom: 4px;">
           <h3 class="card-title">Contract pipeline</h3>
-          <a class="read-more" href="#" style="margin-top:0;">View all &rarr;</a>
+          <a class="read-more" href="matters.html?filter=commercial" style="margin-top:0;">View all &rarr;</a>
         </div>
         <div>
           <div class="matter-row">
@@ -340,7 +340,7 @@
     <section class="card" style="margin-bottom: 20px;">
       <div class="legend-row" style="margin-bottom: 4px;">
         <h3 class="card-title">Recently drafted &amp; redlined</h3>
-        <a class="read-more" href="#" style="margin-top:0;">View all &rarr;</a>
+        <a class="read-more" href="vault.html?q=executed" style="margin-top:0;">View all &rarr;</a>
       </div>
       <div>
         <div class="doc-row">
@@ -460,5 +460,7 @@
     });
   })();
 </script>
+<script src="elle-data.js"></script>
+<script src="elle-ui.js"></script>
 </body>
 </html>

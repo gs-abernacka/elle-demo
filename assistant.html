@@ -15,7 +15,7 @@
   })();
 </script>
 </head>
-<body>
+<body data-screen="assistant">
 <div class="app app-shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html" title="Elle">
@@ -80,6 +80,8 @@
     <div class="assistant-chat-center">
       <h1 class="serif assistant-greeting">Hi Sarah, <span>how can I help?</span></h1>
 
+      <div id="assistantThread"></div>
+
       <div class="assistant-composer-wrap">
         <div class="ask-composer-box assistant-composer" id="askBox">
           <textarea id="assistantAskInput" class="ask-composer-textarea" rows="1" placeholder="Ask Elle a legal question, summarize a call, or draft a document&hellip;"></textarea>
@@ -109,18 +111,9 @@
 </div>
 
 <script src="theme.js"></script>
-<script>
-  (function () {
-    var input = document.getElementById('assistantAskInput');
-    if (input) {
-      document.querySelectorAll('.ask-sources-row .ask-source-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          input.value = chip.textContent;
-          input.focus();
-        });
-      });
-    }
-  })();
-</script>
+
+<script src="elle-data.js"></script>
+<script src="elle-ui.js"></script>
+<script src="elle-screens.js"></script>
 </body>
 </html>

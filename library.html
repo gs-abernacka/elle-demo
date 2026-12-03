@@ -15,7 +15,7 @@
   })();
 </script>
 </head>
-<body>
+<body data-screen="library">
 <div class="app app-shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html" title="Elle">
@@ -75,75 +75,37 @@
       </div>
     </div>
 
-    <div class="main-inner" style="max-width: 78%; margin: 0 auto; padding: 20px 40px 60px 40px;">
+    <div class="main-inner" style="max-width: 90%; margin: 0 auto; padding: 20px 40px 60px 40px;">
     <div class="product-hero">
-      <div class="product-hero-body">
+      <div class="product-hero-body" style="flex:1; min-width:0;">
         <h1 class="serif" style="font-size:28px; font-weight:600;">Library</h1>
-        <p>Your firm&rsquo;s precedents, templates, and research memos &mdash; curated, searchable, and cited by Elle in every answer.</p>
-        <div style="display:flex; gap:10px;"><a class="btn btn-primary" href="assistant.html">Search Library with Elle</a><a class="btn" href="contracts.html">Browse clause library</a></div>
+        <p>Your firm’s accumulated judgment &mdash; precedents, playbooks and clauses &mdash; that Elle cites in every answer.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;"><a class="btn btn-primary" href="#" data-modal="addToLibrary">Add to Library</a><a class="btn" href="#" data-modal="sources">Manage sources</a></div>
       </div>
     </div>
 
-    <div class="workflow-grid" style="margin-bottom: 24px;">
-      <a class="workflow-card" href="contracts.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Clause library</div><p class="desc">214 approved clauses with fallback positions.</p></a>
-      <a class="workflow-card" href="assistant.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Pleading &amp; motion templates</div><p class="desc">86 court-ready templates by jurisdiction.</p></a>
-      <a class="workflow-card" href="contracts.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Playbooks</div><p class="desc">12 firm playbooks Elle checks work against.</p></a>
-      <a class="workflow-card" href="assistant.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Research memos</div><p class="desc">340 memos and case-law digests.</p></a>
-    </div>
+    <form class="ask-bar" autocomplete="off">
+      <div class="assistant-composer-wrap ask-bar-wrap">
+        <div class="ask-bar-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><input type="text" placeholder="Ask for a position, clause or precedent&hellip;" aria-label="Ask for a position, clause or precedent&hellip;"><button type="submit" class="btn-enable ask-bar-btn">Ask Elle <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 12H5m8 6s6-4.419 6-6s-6-6-6-6"/></svg></button></div>
+      </div>
+      <div class="ask-sources-row"><button type="button" class="ask-source-chip">What’s our position on indemnification caps?</button><button type="button" class="ask-source-chip">Find precedent on spoliation sanctions</button><button type="button" class="ask-source-chip">Which NDA carve-outs are required?</button></div>
+    </form>
 
-    <section class="card" style="margin-bottom: 24px;">
-      <div class="legend-row" style="margin-bottom: 4px;">
-        <h3 class="card-title">All resources</h3>
-        <p class="card-subtitle">Elle cites these automatically, so answers stay consistent with firm positions</p>
-      </div>
-      <div class="toolbar-row" style="margin-top:14px;">
-        <label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search the Library" aria-label="Search the Library"></label>
-        <div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="precedent">Precedents</button><button class="" data-filter="template">Templates</button><button class="" data-filter="playbook">Playbooks</button><button class="" data-filter="research">Research memos</button></div>
-      </div>
+    <div class="coll-grid"><a class="coll-tile" href="#" data-coll="clause"><span class="coll-n">0</span><span class="coll-l">Clause bank</span></a><a class="coll-tile" href="#" data-coll="playbook"><span class="coll-n">0</span><span class="coll-l">Playbooks</span></a><a class="coll-tile" href="#" data-coll="template"><span class="coll-n">0</span><span class="coll-l">Templates</span></a><a class="coll-tile" href="#" data-coll="research"><span class="coll-n">0</span><span class="coll-l">Research memos</span></a><a class="coll-tile" href="#" data-coll="precedent"><span class="coll-n">0</span><span class="coll-l">Precedents</span></a></div>
+    <div class="workspace-grid">
+      <section class="card"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Elle suggests adding</h3><p class="card-subtitle">Found in your closed matters</p></div></div><div id="lSuggest"></div></section>
+      <section class="card"><div class="legend-row has-act" style="margin-bottom: 4px;"><div><h3 class="card-title">Connected sources</h3><p class="card-subtitle">Elle cites these in every answer</p></div><a class="btn" href="#" data-modal="sources" style="padding:7px 14px; font-size:13.5px;">Manage</a></div><div id="lSources"></div></section>
+    </div>
+    <section class="card" style="margin-bottom: 24px;"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Playbooks</h3><p class="card-subtitle">Elle checks agreements against these automatically</p></div></div><div class="pb-grid" id="lPlaybooks" style="margin-top:14px;"></div></section>
+    <section class="card" style="margin-bottom: 24px;" id="lTable"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">All resources</h3></div></div>
+      <div class="toolbar-row" style="margin-top:14px;"><label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search the Library" aria-label="Search the Library"></label><div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="precedent">Precedents</button><button class="" data-filter="template">Templates</button><button class="" data-filter="playbook">Playbooks</button><button class="" data-filter="research">Research</button><button class="" data-filter="clause">Clauses</button></div></div>
       <div style="overflow-x:auto;">
-        <table class="tabular-review">
-          <thead><tr><th>Resource</th><th>Updated</th><th>Usage</th></tr></thead>
-          <tbody>
-            <tr data-filter-item data-group="template" data-href="contracts.html">
-              <td><div class="cell-strong">Mutual NDA &mdash; Firm Standard</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Template &middot; Commercial</div></td>
-              <td class="cell-muted">Jul 2026</td><td class="cell-muted">Cited 60&times;</td>
-            </tr>
-            <tr data-filter-item data-group="playbook" data-href="contracts.html">
-              <td><div class="cell-strong">Indemnification &mdash; Standard &amp; Fallback Positions</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Playbook &middot; Commercial</div></td>
-              <td class="cell-muted">Aug 2026</td><td class="cell-muted">Cited 51&times;</td>
-            </tr>
-            <tr data-filter-item data-group="playbook" data-href="contracts.html">
-              <td><div class="cell-strong">Limitation of Liability Playbook</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Playbook &middot; Commercial</div></td>
-              <td class="cell-muted">Aug 2026</td><td class="cell-muted">Cited 34&times;</td>
-            </tr>
-            <tr data-filter-item data-group="template" data-href="assistant.html">
-              <td><div class="cell-strong">Motion to Compel &mdash; Template</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Template &middot; Litigation</div></td>
-              <td class="cell-muted">Jul 2026</td><td class="cell-muted">Cited 27&times;</td>
-            </tr>
-            <tr data-filter-item data-group="template" data-href="assistant.html">
-              <td><div class="cell-strong">Notice of Deposition &mdash; Template</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Template &middot; Litigation</div></td>
-              <td class="cell-muted">Jun 2026</td><td class="cell-muted">Cited 19&times;</td>
-            </tr>
-            <tr data-filter-item data-group="precedent" data-href="assistant.html">
-              <td><div class="cell-strong">Trade Secret Misappropriation &mdash; Precedent Set</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Precedent &middot; IP</div></td>
-              <td class="cell-muted">Sep 2026</td><td class="cell-muted">Cited 23&times;</td>
-            </tr>
-            <tr data-filter-item data-group="research" data-href="assistant.html">
-              <td><div class="cell-strong">Change-of-Control Provisions &mdash; Research Memo</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Research memo &middot; Commercial</div></td>
-              <td class="cell-muted">Sep 2026</td><td class="cell-muted">Cited 12&times;</td>
-            </tr>
-            <tr data-filter-item data-group="research" data-href="assistant.html">
-              <td><div class="cell-strong">Spoliation Sanctions &mdash; Case Law Digest</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Research memo &middot; Litigation</div></td>
-              <td class="cell-muted">Aug 2026</td><td class="cell-muted">Cited 15&times;</td>
-            </tr>
-            <tr data-filter-item data-group="playbook" data-href="assistant.html">
-              <td><div class="cell-strong">Regulatory Inquiry Response Checklist</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Playbook &middot; Regulatory</div></td>
-              <td class="cell-muted">May 2026</td><td class="cell-muted">Cited 9&times;</td>
-            </tr>
-          </tbody>
+        <table class="tabular-review wrap-cells">
+          <thead><tr><th>Resource</th><th>Status</th><th>Updated</th><th>Usage</th></tr></thead>
+          <tbody id="lRows"></tbody>
         </table>
       </div>
-      <p class="empty-note">No resources match your search.</p>
+      <p class="empty-note" id="lEmpty">No resources match your search.</p>
     </section>
 
     </div>
@@ -151,42 +113,8 @@
 </div>
 
 <script src="theme.js"></script>
-<script>
-(function () {
-  var tabs = document.querySelectorAll('.range-tabs button[data-filter]');
-  var input = document.querySelector('.search-field input');
-  var items = document.querySelectorAll('[data-filter-item]');
-  var empty = document.querySelector('.empty-note');
-  var current = 'all';
-  function apply() {
-    var q = (input ? input.value : '').trim().toLowerCase();
-    var shown = 0;
-    items.forEach(function (el) {
-      var ok = (current === 'all' || el.getAttribute('data-group') === current) &&
-               (!q || el.textContent.toLowerCase().indexOf(q) > -1);
-      el.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-    });
-    if (empty) empty.classList.toggle('show', shown === 0);
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.remove('active'); });
-      t.classList.add('active');
-      current = t.getAttribute('data-filter');
-      apply();
-    });
-  });
-  if (input) input.addEventListener('input', apply);
-  document.querySelectorAll('tr[data-href]').forEach(function (r) {
-    r.addEventListener('click', function () { location.href = r.getAttribute('data-href'); });
-  });
-  document.querySelectorAll('.switch').forEach(function (s) {
-    s.addEventListener('click', function () {
-      s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    });
-  });
-})();
-</script>
+<script src="elle-data.js"></script>
+<script src="elle-ui.js"></script>
+<script src="elle-screens.js"></script>
 </body>
 </html>

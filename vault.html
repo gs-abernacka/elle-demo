@@ -15,7 +15,7 @@
   })();
 </script>
 </head>
-<body>
+<body data-screen="vault">
 <div class="app app-shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html" title="Elle">
@@ -75,71 +75,32 @@
       </div>
     </div>
 
-    <div class="main-inner" style="max-width: 78%; margin: 0 auto; padding: 20px 40px 60px 40px;">
+    <div class="main-inner" style="max-width: 90%; margin: 0 auto; padding: 20px 40px 60px 40px;">
     <div class="product-hero">
-      <div class="product-hero-body">
+      <div class="product-hero-body" style="flex:1; min-width:0;">
         <h1 class="serif" style="font-size:28px; font-weight:600;">Vault</h1>
-        <p>Secure, matter-organized document storage that Elle can search and reason over &mdash; with ethical walls, encryption, and a full audit trail.</p>
-        <div style="display:flex; gap:10px;"><a class="btn btn-primary" href="assistant.html">Search Vault with Elle</a><a class="btn" href="matters.html">Browse matters</a></div>
+        <p>Your matter documents, read and understood by Elle. Ask questions across them, extract terms into reviews, and stay inside every ethical wall.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;"><a class="btn btn-primary" href="#" data-modal="upload">Upload documents</a><a class="btn" href="#" data-modal="newReview">New review</a></div>
       </div>
     </div>
-    <div class="stat-grid">
-      <section class="card"><div class="stat-value">18,240<span class="pill-up">&uarr; 1,204</span></div><div class="stat-label">Documents in Vault</div></section>
-      <section class="card"><div class="stat-value">99.4%<span class="pill-up">Up to date</span></div><div class="stat-label">Indexed and searchable by Elle</div></section>
-      <section class="card"><div class="stat-value">3<span class="pill-flag">Active</span></div><div class="stat-label">Ethical walls in place</div></section>
-      <section class="card"><div class="stat-value">0<span class="pill-up">Last 90 days</span></div><div class="stat-label">Unauthorized access attempts</div></section>
-    </div>
 
-    <div class="toolbar-row">
-      <label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search folders in Vault" aria-label="Search folders in Vault"></label>
-    </div>
-    <div class="folder-grid">
-      <a class="folder-card" data-filter-item data-group="all" href="counsel.html">
-        <div class="folder-card-top"><span class="folder-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></div>
-        <div><div class="folder-name">Bruiser Capital v. Reese Inc.</div><div class="folder-meta">2,481 documents &middot; updated today</div></div>
-      </a>
-      <a class="folder-card" data-filter-item data-group="all" href="counsel.html">
-        <div class="folder-card-top"><span class="folder-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></div>
-        <div><div class="folder-name">Callahan &amp; Cross v. Windham Legal Group</div><div class="folder-meta">1,326 documents &middot; updated yesterday</div></div>
-      </a>
-      <a class="folder-card" data-filter-item data-group="all" href="counsel.html">
-        <div class="folder-card-top"><span class="folder-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="lock-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Ethical wall</span></div>
-        <div><div class="folder-name">Delta Biosciences &mdash; IP Dispute</div><div class="folder-meta">3,902 documents &middot; updated 3 days ago</div></div>
-      </a>
-      <a class="folder-card" data-filter-item data-group="all" href="counsel.html">
-        <div class="folder-card-top"><span class="folder-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="lock-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Restricted</span></div>
-        <div><div class="folder-name">Huntington Industries &mdash; Compliance Inquiry</div><div class="folder-meta">1,874 documents &middot; updated Sep 24</div></div>
-      </a>
-      <a class="folder-card" data-filter-item data-group="all" href="contracts.html">
-        <div class="folder-card-top"><span class="folder-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></div>
-        <div><div class="folder-name">Executed contracts &amp; templates</div><div class="folder-meta">4,615 documents &middot; updated today</div></div>
-      </a>
-      <a class="folder-card" data-filter-item data-group="all" href="library.html">
-        <div class="folder-card-top"><span class="folder-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></div>
-        <div><div class="folder-name">Firm precedents</div><div class="folder-meta">4,042 documents &middot; updated Sep 28</div></div>
-      </a>
-    </div>
-    <p class="empty-note">No folders match your search.</p>
+    <form class="ask-bar" autocomplete="off">
+      <div class="assistant-composer-wrap ask-bar-wrap">
+        <div class="ask-bar-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><input type="text" placeholder="Ask across your documents&hellip;" aria-label="Ask across your documents&hellip;"><select id="vScope" aria-label="Search scope"><option value="all">All of Vault</option><option>Bruiser Capital v. Reese Inc.</option><option>Callahan &amp; Cross v. Windham</option><option>Executed contracts &amp; templates</option></select><button type="submit" class="btn-enable ask-bar-btn">Ask Elle <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 12H5m8 6s6-4.419 6-6s-6-6-6-6"/></svg></button></div>
+      </div>
+      <div class="ask-sources-row"><button type="button" class="ask-source-chip">What do the Reese emails say about the March timeline?</button><button type="button" class="ask-source-chip">Which contracts have change-of-control clauses?</button><button type="button" class="ask-source-chip">Summarize every document mentioning the compliance review</button></div>
+    </form>
 
+    <div class="stat-grid" id="vStats"></div>
+    <section class="card" style="margin-bottom: 24px;">
+      <div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Projects</h3><p class="card-subtitle">Documents are organized by matter and indexed as they arrive</p></div></div>
+      <div class="toolbar-row" style="margin-top:14px;"><label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search projects" aria-label="Search projects"></label></div>
+      <div class="folder-grid" id="vProjects" style="margin-bottom:0;"></div>
+      <p class="empty-note" id="vEmpty">No projects match your search.</p>
+    </section>
     <div class="workspace-grid">
-      <section class="card">
-        <div class="legend-row" style="margin-bottom: 4px;"><h3 class="card-title">Recent files</h3></div>
-        <div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Case Chronology.docx</div><div class="doc-meta">Bruiser Capital v. Reese Inc.</div></div><span class="doc-time">2h ago</span></div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Discovery Production Log.pdf</div><div class="doc-meta">Bruiser Capital v. Reese Inc.</div></div><span class="doc-time">Yesterday</span></div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Issues List &amp; Precedent Memo.docx</div><div class="doc-meta">Callahan &amp; Cross</div></div><span class="doc-time">Yesterday</span></div>
-          <div class="doc-row"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">MSA Renewal Redline v3.docx</div><div class="doc-meta">Chutney Beauty Supply</div></div><span class="doc-time">Sep 27</span></div>
-        </div>
-      </section>
-      <section class="card">
-        <div class="legend-row" style="margin-bottom: 4px;"><h3 class="card-title">Security &amp; access</h3></div>
-        <div>
-          <div class="doc-row" style="cursor:default;"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8-8 9c-4.8-1-8-4.5-8-9V6z"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Ethical walls</div><div class="doc-meta">Screened matters are hidden from restricted attorneys</div></div></div>
-          <div class="doc-row" style="cursor:default;"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8-8 9c-4.8-1-8-4.5-8-9V6z"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Encryption</div><div class="doc-meta">AES-256 at rest &middot; TLS 1.3 in transit</div></div></div>
-          <div class="doc-row" style="cursor:default;"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8-8 9c-4.8-1-8-4.5-8-9V6z"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Audit log</div><div class="doc-meta">Every view, download, and share is recorded</div></div></div>
-          <div class="doc-row" style="cursor:default;"><span class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8-8 9c-4.8-1-8-4.5-8-9V6z"/></svg></span><div style="flex:1; min-width:0;"><div class="doc-name">Data residency</div><div class="doc-meta">Stored in your selected region &middot; never used to train models</div></div></div>
-        </div>
-      </section>
+      <section class="card"><div class="legend-row has-act" style="margin-bottom: 4px;"><div><h3 class="card-title">Reviews</h3><p class="card-subtitle">Questions answered across hundreds of documents, with a source for every cell</p></div><a class="btn" href="#" data-modal="newReview" style="padding:7px 14px; font-size:13.5px;">New review</a></div><div id="vReviews"></div></section>
+      <section class="card"><div class="legend-row" style="margin-bottom: 4px;"><div><h3 class="card-title">Security & access</h3></div></div><div><a href="#" class="em-row" data-modal="walls"><div><div class="cell-strong">Ethical walls</div><div class="em-sub">Screened matters Elle never searches for restricted users</div></div><span class="em-sub">Open &rarr;</span></a><a href="#" class="em-row" data-modal="audit"><div><div class="cell-strong">Audit log</div><div class="em-sub">Every view, download, share and Elle action</div></div><span class="em-sub">Open &rarr;</span></a><a href="#" class="em-row" data-modal="encryption"><div><div class="cell-strong">Encryption & residency</div><div class="em-sub">AES-256 at rest · never used to train models</div></div><span class="em-sub">Open &rarr;</span></a><a href="#" class="em-row" data-modal="connectors"><div><div class="cell-strong">Connected sources</div><div class="em-sub">iManage, SharePoint, Outlook and more</div></div><span class="em-sub">Open &rarr;</span></a></div></section>
     </div>
 
     </div>
@@ -147,42 +108,8 @@
 </div>
 
 <script src="theme.js"></script>
-<script>
-(function () {
-  var tabs = document.querySelectorAll('.range-tabs button[data-filter]');
-  var input = document.querySelector('.search-field input');
-  var items = document.querySelectorAll('[data-filter-item]');
-  var empty = document.querySelector('.empty-note');
-  var current = 'all';
-  function apply() {
-    var q = (input ? input.value : '').trim().toLowerCase();
-    var shown = 0;
-    items.forEach(function (el) {
-      var ok = (current === 'all' || el.getAttribute('data-group') === current) &&
-               (!q || el.textContent.toLowerCase().indexOf(q) > -1);
-      el.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-    });
-    if (empty) empty.classList.toggle('show', shown === 0);
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.remove('active'); });
-      t.classList.add('active');
-      current = t.getAttribute('data-filter');
-      apply();
-    });
-  });
-  if (input) input.addEventListener('input', apply);
-  document.querySelectorAll('tr[data-href]').forEach(function (r) {
-    r.addEventListener('click', function () { location.href = r.getAttribute('data-href'); });
-  });
-  document.querySelectorAll('.switch').forEach(function (s) {
-    s.addEventListener('click', function () {
-      s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    });
-  });
-})();
-</script>
+<script src="elle-data.js"></script>
+<script src="elle-ui.js"></script>
+<script src="elle-screens.js"></script>
 </body>
 </html>
