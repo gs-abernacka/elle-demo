@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Elle Academy &middot; Elle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var wantsDark = saved === 'dark';
+    if (wantsDark) document.documentElement.classList.add('dark');
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+  <main class="main" style="max-width: 82%; padding-top: 0;">
+
+    <div class="topbar-app" style="margin: 0 -40px 6px -40px; padding-top: 6px; padding-bottom: 6px;">
+      <div class="topbar-brand">
+        <a class="topbar-brand-logo" href="index.html" style="display:flex; align-items:center;" title="Elle">
+          <img src="img/logo-elle.svg" alt="Elle" width="287" height="110" style="height: 22px; width: auto; display: block;">
+        </a>
+        <span style="width:1px; height:18px; background:var(--card-border); margin:0 6px;"></span>
+        Elle Academy
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn-sm" title="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg></button>
+        <button class="icon-btn-sm" title="Notifications"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M19 18V9.5a7 7 0 1 0-14 0V18m15.5 0h-17"/><path d="M13.5 20a1.5 1.5 0 0 1-1.5 1.5M10.5 20a1.5 1.5 0 0 0 1.5 1.5m0 0V20"/></g></svg></button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 12a5 5 0 1 1-10.001 0a5 5 0 0 1 10 0m-4.874-8.75H12m.124 17.5H12m8.751-8.625V12m-17.5.125V12m15.025-6.099l-.088-.088M5.9 18.275l-.089-.088m12.287.089l.088-.089M5.724 5.901l.089-.088M12.25 3.25a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 17.5a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m8.5-8.5a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m-17.5 0a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m15.114-6.26a.25.25 0 1 1-.354-.354a.25.25 0 0 1 .354.353M5.989 18.362a.25.25 0 1 1-.354-.353a.25.25 0 0 1 .354.353m12.021.001a.25.25 0 1 1 .354-.354a.25.25 0 0 1-.354.354M5.636 5.99a.25.25 0 1 1 .353-.354a.25.25 0 0 1-.353.354"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path d="M21.099 7.845a3.5 3.5 0 1 1-4.943-4.943m0 0a10.04 10.04 0 0 1 4.943 4.943A10 10 0 0 1 22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2c1.483 0 2.89.323 4.155.901Z"/><path d="M16 16a2 2 0 1 1-4 0a2 2 0 0 1 4 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.13 14h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m2.874-6h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></svg>
+        </button>
+        <span class="avatar-topbar">SH</span>
+      </div>
+    </div>
+
+    <!-- Hero: headline, subtext, two CTAs -->
+    <section class="chub-hero chub-hero-academy">
+      <div class="chub-hero-inner">
+        <div class="chub-hero-content">
+          <h1 class="serif">What, like it&rsquo;s hard?</h1>
+          <p>AI-powered legal assistance, contract management, and review that makes you look effortless.</p>
+          <div style="display:flex; gap:10px;">
+            <a class="btn btn-primary" href="#featured-learning">All Courses</a>
+            <a class="btn" href="course.html?item=redlining-live-lab">Live Training</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two featured cards below the hero -->
+    <div class="grid-2">
+      <a class="chub-featured-card" href="learning-path.html?item=practice-teams">
+        <div class="acad-thumb"><img src="img/gradient-1.svg" alt="" /><span class="thumb-badge">Elle practice 101</span></div>
+        <div class="acad-badge denim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><g stroke-linecap="round" stroke-linejoin="round"><path d="M11 6L21 6"/><path d="M11 12L21 12"/><path d="M11 18L21 18"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15"/></g></svg></div>
+        <div class="chub-featured-tag">Learning Plan</div>
+        <div class="chub-featured-title">Elle for Practice Teams</div>
+        <p class="chub-featured-desc">Legal AI is transforming from a nice-to-have into daily infrastructure. Learn how to evaluate these tools and roll out Elle safely across your practice.</p>
+      </a>
+      <a class="chub-featured-card" href="learning-path.html?item=deadline-workflows">
+        <div class="acad-thumb"><img src="img/gradient-2-plain.png" alt="" /></div>
+        <div class="acad-badge charcoal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M18.7185 10.7151C18.5258 10.8979 18.2682 11 18.0001 11C17.732 11 17.4744 10.8979 17.2817 10.7151C15.5167 9.03169 13.1515 7.15111 14.305 4.42085C14.9286 2.94462 16.4257 2 18.0001 2C19.5745 2 21.0715 2.94462 21.6952 4.42085C22.8472 7.14767 20.4878 9.03749 18.7185 10.7151Z"/><path d="M18.1348 6H18.0098M18.2598 6C18.2598 6.13807 18.1478 6.25 18.0098 6.25C17.8717 6.25 17.7598 6.13807 17.7598 6C17.7598 5.86193 17.8717 5.75 18.0098 5.75C18.1478 5.75 18.2598 5.86193 18.2598 6Z"/><circle cx="5" cy="19" r="3"/><path d="M11 7H9.5C7.567 7 6 8.34315 6 10C6 11.6569 7.567 13 9.5 13H12.5C14.433 13 16 14.3431 16 16C16 17.6569 14.433 19 12.5 19H11"/></g></svg></div>
+        <div class="chub-featured-tag">Learning Path</div>
+        <div class="chub-featured-title">Automate Deadline Workflows</div>
+        <p class="chub-featured-desc">Automated deadline tracking reduces missed filings. Rules, triggers, and clear ownership are key to reliable matter automation.</p>
+        <div class="course-progress-label">1 of 3 lessons completed (33%)</div>
+        <div class="course-progress-track"><div class="course-progress-fill" style="width: 33%;"></div></div>
+      </a>
+    </div>
+
+    <!-- Just getting started? -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Just getting started?</span>
+      <a href="course.html?item=essentials" class="chub-section-link">See all Courses</a>
+    </div>
+    <p class="chub-featured-desc" style="max-width: 640px; margin: -6px 0 18px;">Complete a self-paced course to gain new skills, earn badges, and prepare for certifications &mdash; at your own speed.</p>
+    <div class="acad-series-grid">
+      <a class="acad-series-card" href="course.html?item=essentials">
+        <div class="acad-thumb"><img src="img/gradient-1-plain.png" alt="" /><span class="thumb-badge">Video</span></div>
+        <div class="chub-lp-title">Elle Essentials</div>
+        <div class="chub-lp-desc">Explore key Elle concepts and how Elle addresses them for legal teams.</div>
+        <div class="course-completed-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18.9905 19H19M18.9905 19C18.3678 19.6175 17.2393 19.4637 16.4479 19.4637C15.4765 19.4637 15.0087 19.6537 14.3154 20.347C13.7251 20.9374 12.9337 22 12 22C11.0663 22 10.2749 20.9374 9.68457 20.347C8.99128 19.6537 8.52349 19.4637 7.55206 19.4637C6.76068 19.4637 5.63218 19.6175 5.00949 19C4.38181 18.3776 4.53628 17.2444 4.53628 16.4479C4.53628 15.4414 4.31616 14.9786 3.59938 14.2618C2.53314 13.1956 2.00002 12.6624 2 12C2.00001 11.3375 2.53312 10.8044 3.59935 9.73817C4.2392 9.09832 4.53628 8.46428 4.53628 7.55206C4.53628 6.76065 4.38249 5.63214 5 5.00944C5.62243 4.38178 6.7556 4.53626 7.55208 4.53626C8.46427 4.53626 9.09832 4.2392 9.73815 3.59937C10.8044 2.53312 11.3375 2 12 2C12.6625 2 13.1956 2.53312 14.2618 3.59937C14.9015 4.23907 15.5355 4.53626 16.4479 4.53626C17.2393 4.53626 18.3679 4.38247 18.9906 5C19.6182 5.62243 19.4637 6.75559 19.4637 7.55206C19.4637 8.55858 19.6839 9.02137 20.4006 9.73817C21.4669 10.8044 22 11.3375 22 12C22 12.6624 21.4669 13.1956 20.4006 14.2618C19.6838 14.9786 19.4637 15.4414 19.4637 16.4479C19.4637 17.2444 19.6182 18.3776 18.9905 19Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.8929L10.8 14.5L15 9.5"/></svg>Completed</div>
+      </a>
+      <a class="acad-series-card" href="course.html?item=professional-series">
+        <div class="acad-thumb"><img src="img/gradient-3.svg" alt="" style="transform: scale(1.4);" /></div>
+        <div class="chub-lp-title">Elle Professional Series</div>
+        <div class="chub-lp-desc">Focused learning for the core skills legal professionals need to meet client goals and prepare for the Elle Certified Practitioner exam.</div>
+        <div class="course-progress-label">2 of 3 lessons completed (67%)</div>
+        <div class="course-progress-track"><div class="course-progress-fill" style="width: 67%;"></div></div>
+      </a>
+      <a class="acad-series-card" href="course.html?item=administrator-series">
+        <div class="acad-thumb"><img src="img/gradient-3-plain.png" alt="" /></div>
+        <div class="chub-lp-title">Elle Administrator Series</div>
+        <div class="chub-lp-desc">Build on your foundational skills and prepare for the Elle Certified Administrator exam.</div>
+        <div class="acad-series-duration">1h 15 min</div>
+      </a>
+      <a class="acad-series-card" href="course.html?item=developer-series">
+        <div class="acad-thumb"><img src="img/gradient-4.svg" alt="" /><span class="thumb-badge">Video</span></div>
+        <div class="chub-lp-title">Elle Developer Series</div>
+        <div class="chub-lp-desc">For teams building custom integrations on Elle&rsquo;s automation and API platform.</div>
+        <div class="acad-series-duration">1h 40 min</div>
+      </a>
+    </div>
+
+    <!-- Get certified banner -->
+    <div class="acad-commitment acad-commitment--plain">
+      <div class="acad-commitment-row">
+        <div class="acad-commitment-icon acad-commitment-icon--badge"><img src="img/icon-medal.png" alt="" width="116" height="116"></div>
+        <div class="acad-commitment-body">
+          <div class="acad-commitment-title">Get Certified in Elle</div>
+          <p class="acad-commitment-desc">Certifications prove you know how to get the most out of Elle. Complete a course, pass the assessment, and earn a badge you can share with your team &mdash; or on LinkedIn.</p>
+          <a href="#" class="acad-commitment-cta">Compare certification paths &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preparing for certification? -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Preparing for certification?</span>
+    </div>
+    <div class="chub-featured-row">
+      <a class="chub-featured-card" href="course.html?item=practitioner">
+        <div class="acad-thumb tight"><img src="img/photo-office-glass.jpg" alt="" /></div>
+        <div class="acad-cert-badge denim overlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2V10.5M15.5 2V10.5"/><path d="M17.9162 2.01166H6.0838C5.17286 2.01166 3.96696 1.85424 3.34398 2.69602C3 3.1608 3 3.83334 3 5.17844C3 6.32524 3 6.89864 3.23194 7.38174C3.62807 8.20684 4.51377 8.56526 5.27291 8.95504L8.98131 10.8591C10.4626 11.6197 11.2033 12 12 12C12.7967 12 13.5374 11.6197 15.0187 10.8591L18.7271 8.95504C19.4862 8.56526 20.3719 8.20684 20.7681 7.38174C21 6.89864 21 6.32524 21 5.17844C21 3.83334 21 3.1608 20.656 2.69602C20.033 1.85424 18.8271 2.01166 17.9162 2.01166Z"/><path d="M10.5292 13.6376C11.2478 13.2125 11.6071 13 12 13C12.3929 13 12.7522 13.2125 13.4708 13.6376L14.4708 14.2292C15.2167 14.6704 15.5896 14.891 15.7948 15.26C16 15.6289 16 16.0789 16 16.979V18.021C16 18.9211 16 19.3711 15.7948 19.74C15.5896 20.109 15.2167 20.3296 14.4708 20.7708L13.4708 21.3624C12.7522 21.7875 12.3929 22 12 22C11.6071 22 11.2478 21.7875 10.5292 21.3624L9.52922 20.7708C8.78332 20.3296 8.41037 20.109 8.20519 19.74C8 19.3711 8 18.9211 8 18.021V16.979C8 16.0789 8 15.6289 8.20519 15.26C8.41037 14.891 8.78332 14.6704 9.52922 14.2292L10.5292 13.6376Z"/></g></svg></div>
+        <div class="chub-featured-title">Elle Certified Practitioner</div>
+        <p class="chub-featured-desc">Legal professionals looking to develop core Elle skills for daily matter work.</p>
+      </a>
+      <a class="chub-featured-card" href="course.html?item=administrator-cert">
+        <div class="acad-thumb tight"><img src="img/photo-tablet.jpg" alt="" /></div>
+        <div class="acad-cert-badge charcoal overlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2V10.5M15.5 2V10.5"/><path d="M17.9162 2.01166H6.0838C5.17286 2.01166 3.96696 1.85424 3.34398 2.69602C3 3.1608 3 3.83334 3 5.17844C3 6.32524 3 6.89864 3.23194 7.38174C3.62807 8.20684 4.51377 8.56526 5.27291 8.95504L8.98131 10.8591C10.4626 11.6197 11.2033 12 12 12C12.7967 12 13.5374 11.6197 15.0187 10.8591L18.7271 8.95504C19.4862 8.56526 20.3719 8.20684 20.7681 7.38174C21 6.89864 21 6.32524 21 5.17844C21 3.83334 21 3.1608 20.656 2.69602C20.033 1.85424 18.8271 2.01166 17.9162 2.01166Z"/><path d="M10.5292 13.6376C11.2478 13.2125 11.6071 13 12 13C12.3929 13 12.7522 13.2125 13.4708 13.6376L14.4708 14.2292C15.2167 14.6704 15.5896 14.891 15.7948 15.26C16 15.6289 16 16.0789 16 16.979V18.021C16 18.9211 16 19.3711 15.7948 19.74C15.5896 20.109 15.2167 20.3296 14.4708 20.7708L13.4708 21.3624C12.7522 21.7875 12.3929 22 12 22C11.6071 22 11.2478 21.7875 10.5292 21.3624L9.52922 20.7708C8.78332 20.3296 8.41037 20.109 8.20519 19.74C8 19.3711 8 18.9211 8 18.021V16.979C8 16.0789 8 15.6289 8.20519 15.26C8.41037 14.891 8.78332 14.6704 9.52922 14.2292L10.5292 13.6376Z"/></g></svg></div>
+        <div class="chub-featured-title">Elle Certified Administrator</div>
+        <p class="chub-featured-desc">Administrators looking to deepen their skills to confidently manage workspace settings and permissions.</p>
+      </a>
+      <a class="chub-featured-card" href="course.html?item=automation-specialist">
+        <div class="acad-thumb tight"><img src="img/photo-man-glasses.jpg" alt="" /></div>
+        <div class="acad-cert-badge pink overlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2V10.5M15.5 2V10.5"/><path d="M17.9162 2.01166H6.0838C5.17286 2.01166 3.96696 1.85424 3.34398 2.69602C3 3.1608 3 3.83334 3 5.17844C3 6.32524 3 6.89864 3.23194 7.38174C3.62807 8.20684 4.51377 8.56526 5.27291 8.95504L8.98131 10.8591C10.4626 11.6197 11.2033 12 12 12C12.7967 12 13.5374 11.6197 15.0187 10.8591L18.7271 8.95504C19.4862 8.56526 20.3719 8.20684 20.7681 7.38174C21 6.89864 21 6.32524 21 5.17844C21 3.83334 21 3.1608 20.656 2.69602C20.033 1.85424 18.8271 2.01166 17.9162 2.01166Z"/><path d="M10.5292 13.6376C11.2478 13.2125 11.6071 13 12 13C12.3929 13 12.7522 13.2125 13.4708 13.6376L14.4708 14.2292C15.2167 14.6704 15.5896 14.891 15.7948 15.26C16 15.6289 16 16.0789 16 16.979V18.021C16 18.9211 16 19.3711 15.7948 19.74C15.5896 20.109 15.2167 20.3296 14.4708 20.7708L13.4708 21.3624C12.7522 21.7875 12.3929 22 12 22C11.6071 22 11.2478 21.7875 10.5292 21.3624L9.52922 20.7708C8.78332 20.3296 8.41037 20.109 8.20519 19.74C8 19.3711 8 18.9211 8 18.021V16.979C8 16.0789 8 15.6289 8.20519 15.26C8.41037 14.891 8.78332 14.6704 9.52922 14.2292L10.5292 13.6376Z"/></g></svg></div>
+        <div class="chub-featured-title">Elle Certified Automation Specialist</div>
+        <p class="chub-featured-desc">Teams who want to design multi-step automations and integrations across their tools.</p>
+      </a>
+    </div>
+
+    <!-- Elle Responsible Use Commitment -->
+    <div class="acad-commitment">
+      <div class="acad-commitment-row">
+        <div class="acad-commitment-icon acad-commitment-icon--badge"><img src="img/icon-shield.png" alt="" width="116" height="116"></div>
+        <div class="acad-commitment-body">
+          <div class="acad-commitment-title">Elle Responsible Use Commitment</div>
+          <p class="acad-commitment-desc">The Elle Responsible Use Commitment is our long-term commitment to lead the industry in trustworthy legal AI. Implement Elle best practices to strengthen how your team adopts AI safely.</p>
+          <a href="#" class="acad-commitment-cta">Elle Trust &amp; Security Series &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured learning -->
+    <div class="chub-section-head" id="featured-learning">
+      <span class="chub-section-title">Featured learning</span>
+    </div>
+    <div class="chub-featured-row">
+      <a class="chub-featured-card" href="learning-path.html?item=practice-group-permissions">
+        <div class="acad-thumb"><img src="img/photo-pen.jpg" alt="" /></div>
+        <div class="acad-badge denim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M18.7185 10.7151C18.5258 10.8979 18.2682 11 18.0001 11C17.732 11 17.4744 10.8979 17.2817 10.7151C15.5167 9.03169 13.1515 7.15111 14.305 4.42085C14.9286 2.94462 16.4257 2 18.0001 2C19.5745 2 21.0715 2.94462 21.6952 4.42085C22.8472 7.14767 20.4878 9.03749 18.7185 10.7151Z"/><path d="M18.1348 6H18.0098M18.2598 6C18.2598 6.13807 18.1478 6.25 18.0098 6.25C17.8717 6.25 17.7598 6.13807 17.7598 6C17.7598 5.86193 17.8717 5.75 18.0098 5.75C18.1478 5.75 18.2598 5.86193 18.2598 6Z"/><circle cx="5" cy="19" r="3"/><path d="M11 7H9.5C7.567 7 6 8.34315 6 10C6 11.6569 7.567 13 9.5 13H12.5C14.433 13 16 14.3431 16 16C16 17.6569 14.433 19 12.5 19H11"/></g></svg></div>
+        <div class="chub-featured-tag">Learning Path</div>
+        <div class="chub-featured-title">Setting Up Practice Group Permissions</div>
+        <p class="chub-featured-desc">This learning path shows how to configure standard and custom permission roles to enforce least-privilege access across practice groups.</p>
+      </a>
+      <a class="chub-featured-card" href="learning-path.html?item=matter-automation-rules">
+        <div class="acad-thumb"><img src="img/photo-papers.jpg" alt="" /></div>
+        <div class="acad-badge charcoal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M18.7185 10.7151C18.5258 10.8979 18.2682 11 18.0001 11C17.732 11 17.4744 10.8979 17.2817 10.7151C15.5167 9.03169 13.1515 7.15111 14.305 4.42085C14.9286 2.94462 16.4257 2 18.0001 2C19.5745 2 21.0715 2.94462 21.6952 4.42085C22.8472 7.14767 20.4878 9.03749 18.7185 10.7151Z"/><path d="M18.1348 6H18.0098M18.2598 6C18.2598 6.13807 18.1478 6.25 18.0098 6.25C17.8717 6.25 17.7598 6.13807 17.7598 6C17.7598 5.86193 17.8717 5.75 18.0098 5.75C18.1478 5.75 18.2598 5.86193 18.2598 6Z"/><circle cx="5" cy="19" r="3"/><path d="M11 7H9.5C7.567 7 6 8.34315 6 10C6 11.6569 7.567 13 9.5 13H12.5C14.433 13 16 14.3431 16 16C16 17.6569 14.433 19 12.5 19H11"/></g></svg></div>
+        <div class="chub-featured-tag">Learning Path</div>
+        <div class="chub-featured-title">Define Matter Automation Rules</div>
+        <p class="chub-featured-desc">This learning path shows how to configure deadline rules and automations to keep matters moving without manual work.</p>
+      </a>
+      <a class="chub-featured-card" href="course.html?item=redlining-live-lab">
+        <div class="acad-thumb"><img src="img/photo-hallway.jpg" alt="" /></div>
+        <div class="acad-badge pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><g stroke-linecap="round" stroke-linejoin="round"><path d="M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z"/><path d="M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941"/><circle cx="11.5" cy="9.5" r="1.5"/></g></svg></div>
+        <div class="chub-featured-tag">Live Learning Lab</div>
+        <div class="chub-featured-title">Live Lab: Drafting Faster with Elle&rsquo;s Redlining Assistant</div>
+        <p class="chub-featured-desc">Move from manual redlining to AI-assisted review. Learn directly from our drafting experts in this live learning lab.</p>
+      </a>
+    </div>
+
+    <!-- Footer nav: Starting with Elle / Help & Support -->
+    <div class="grid-2" style="margin-top: 34px;">
+      <section>
+        <div class="chub-widget-title">Starting with Elle</div>
+        <div class="acad-footer-links">
+          <a href="#">Elle Platform</a>
+          <a href="#">Pricing</a>
+          <a href="#">Free Trial</a>
+          <a href="#">Contact Sales</a>
+        </div>
+      </section>
+      <section>
+        <div class="chub-widget-title">Help &amp; Support</div>
+        <div class="acad-footer-links">
+          <a href="#">Elle Support</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Elle Platform Status</a>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script src="theme.js"></script>
+</body>
+</html>

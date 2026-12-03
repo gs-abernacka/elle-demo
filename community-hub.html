@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Community Hub &middot; Elle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var wantsDark = saved === 'dark';
+    if (wantsDark) document.documentElement.classList.add('dark');
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+  <main class="main" style="max-width: 82%; padding-top: 0;">
+
+    <div class="topbar-app" style="margin: 0 -40px 6px -40px; padding-top: 6px; padding-bottom: 6px;">
+      <div class="topbar-brand">
+        <a class="topbar-brand-logo" href="index.html" style="display:flex; align-items:center;" title="Elle">
+          <img src="img/logo-elle.svg" alt="Elle" width="287" height="110" style="height: 22px; width: auto; display: block;">
+        </a>
+        <span style="width:1px; height:18px; background:var(--card-border); margin:0 6px;"></span>
+        Community Hub
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn-sm" title="Notifications"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M19 18V9.5a7 7 0 1 0-14 0V18m15.5 0h-17"/><path d="M13.5 20a1.5 1.5 0 0 1-1.5 1.5M10.5 20a1.5 1.5 0 0 0 1.5 1.5m0 0V20"/></g></svg></button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 12a5 5 0 1 1-10.001 0a5 5 0 0 1 10 0m-4.874-8.75H12m.124 17.5H12m8.751-8.625V12m-17.5.125V12m15.025-6.099l-.088-.088M5.9 18.275l-.089-.088m12.287.089l.088-.089M5.724 5.901l.089-.088M12.25 3.25a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 17.5a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m8.5-8.5a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m-17.5 0a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m15.114-6.26a.25.25 0 1 1-.354-.354a.25.25 0 0 1 .354.353M5.989 18.362a.25.25 0 1 1-.354-.353a.25.25 0 0 1 .354.353m12.021.001a.25.25 0 1 1 .354-.354a.25.25 0 0 1-.354.354M5.636 5.99a.25.25 0 1 1 .353-.354a.25.25 0 0 1-.353.354"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path d="M21.099 7.845a3.5 3.5 0 1 1-4.943-4.943m0 0a10.04 10.04 0 0 1 4.943 4.943A10 10 0 0 1 22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2c1.483 0 2.89.323 4.155.901Z"/><path d="M16 16a2 2 0 1 1-4 0a2 2 0 0 1 4 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.13 14h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m2.874-6h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></svg>
+        </button>
+        <span class="avatar-topbar">SH</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="chub-hero chub-hero-community">
+      <div class="chub-hero-inner">
+        <div class="chub-hero-content">
+          <h1 class="serif">Where legal teams get sharper, together</h1>
+          <p>Share playbooks, ask questions, and learn from peers across the firm.</p>
+          <div class="chub-search-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg>
+            <input type="text" placeholder="Search discussions, templates, precedent&hellip;" />
+            <button type="button">Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category tiles -->
+    <div class="chub-tiles">
+      <div class="chub-tile">
+        <div class="chub-tile-icon chub-tile-icon--img"><img src="img/icon-discussions.png" alt="" width="60" height="60"></div>
+        <div class="chub-tile-label">Discussions</div>
+        <div class="chub-tile-desc">Ask questions, share insights, start conversations</div>
+      </div>
+      <div class="chub-tile">
+        <div class="chub-tile-icon chub-tile-icon--img"><img src="img/icon-precedent-library.png" alt="" width="60" height="60"></div>
+        <div class="chub-tile-label">Precedent Library</div>
+        <div class="chub-tile-desc">Ready-to-use clause and document templates</div>
+      </div>
+      <div class="chub-tile">
+        <div class="chub-tile-icon chub-tile-icon--img"><img src="img/icon-ideas.png" alt="" width="60" height="60"></div>
+        <div class="chub-tile-label">Ideas</div>
+        <div class="chub-tile-desc">Submit and vote on upcoming features</div>
+      </div>
+      <div class="chub-tile">
+        <div class="chub-tile-icon chub-tile-icon--img"><img src="img/icon-whats-new.png" alt="" width="60" height="60"></div>
+        <div class="chub-tile-label">What&rsquo;s New</div>
+        <div class="chub-tile-desc">Stay up to date with the latest releases</div>
+      </div>
+      <div class="chub-tile">
+        <div class="chub-tile-icon chub-tile-icon--img"><img src="img/icon-practice-tips.png" alt="" width="60" height="60"></div>
+        <div class="chub-tile-label">Practice Tips</div>
+        <div class="chub-tile-desc">Power user tips and drafting shortcuts</div>
+      </div>
+    </div>
+
+    <!-- Learning paths -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Learning Paths</span>
+      <a href="#" class="chub-section-link">View all</a>
+    </div>
+    <div class="chub-lp-grid">
+      <div class="chub-lp-card">
+        <div class="chub-lp-thumb"><img src="img/gradient-2.svg" alt="" style="object-position: 22% 50%; transform: scale(1.6) translateY(-15%);" /></div>
+        <div class="chub-lp-body">
+          <div class="chub-lp-eyebrow">AI &amp; Automation &middot; 6 courses</div>
+          <div class="chub-lp-title">Getting Started with Matter Automation</div>
+          <div class="chub-lp-desc">Learn how to automate recurring filings, set up deadline workflows, and connect your tools to keep matters moving without manual work.</div>
+          <div class="chub-lp-footer">
+            <span class="chub-lp-enroll"><strong>1,240</strong> enrolled</span>
+            <button class="chub-lp-cta">Start learning &rarr;</button>
+          </div>
+        </div>
+      </div>
+      <div class="chub-lp-card">
+        <div class="chub-lp-thumb"><img src="img/gradient-1.svg" alt="" style="object-position: 7% 50%; transform: scale(1.6) translateY(-15%);" /></div>
+        <div class="chub-lp-body">
+          <div class="chub-lp-eyebrow">Practice Management &middot; 9 courses</div>
+          <div class="chub-lp-title">Running High-Performing Practice Groups</div>
+          <div class="chub-lp-desc">Master matter delegation, workload balancing, and real-time visibility techniques for growing practice groups.</div>
+          <div class="chub-lp-footer">
+            <span class="chub-lp-enroll"><strong>880</strong> enrolled</span>
+            <button class="chub-lp-cta">Start learning &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All courses -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">All Courses</span>
+      <a href="#" class="chub-section-link">View all</a>
+    </div>
+    <div class="chub-course-grid">
+      <div class="chub-course-card">
+        <div class="chub-course-thumb"><img src="img/photo-office-glass.jpg" alt="" /><span class="thumb-badge">Video</span></div>
+        <div class="chub-course-body">
+          <div class="chub-course-cat">Productivity</div>
+          <div class="chub-course-title">Matter Automation Fundamentals</div>
+          <div class="chub-course-desc">Set up rules, triggers, and integrations that eliminate manual work and keep matters moving automatically.</div>
+          <div class="chub-course-footer">
+            <span class="chub-course-enroll">2,380 enrolled</span>
+            <button class="chub-course-btn">ENROLL</button>
+          </div>
+        </div>
+      </div>
+      <div class="chub-course-card">
+        <div class="chub-course-thumb"><img src="img/photo-tablet.jpg" alt="" /><span class="thumb-badge">Video</span></div>
+        <div class="chub-course-body">
+          <div class="chub-course-cat">Collaboration</div>
+          <div class="chub-course-title">Running Effective Matter Status Meetings</div>
+          <div class="chub-course-desc">Design team check-ins that keep everyone aligned on deadlines without killing momentum.</div>
+          <div class="chub-course-footer">
+            <span class="chub-course-enroll">1,760 enrolled</span>
+            <button class="chub-course-btn">ENROLL</button>
+          </div>
+        </div>
+      </div>
+      <div class="chub-course-card">
+        <div class="chub-course-thumb"><img src="img/photo-man-glasses.jpg" alt="" /></div>
+        <div class="chub-course-body">
+          <div class="chub-course-cat">Certification</div>
+          <div class="chub-course-title">Legal Operations Certification Track</div>
+          <div class="chub-course-desc">Earn your certification with hands-on matter simulations, real-world scenarios, and a comprehensive final assessment.</div>
+          <div class="chub-course-footer">
+            <span class="chub-course-enroll">640 enrolled</span>
+            <button class="chub-course-btn">ENROLL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Latest articles -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Latest Articles</span>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="chub-filter-tabs">
+      <button class="chub-filter-tab active">New</button>
+      <button class="chub-filter-tab">Trending</button>
+      <button class="chub-filter-tab">Practice Tips</button>
+      <button class="chub-filter-tab">Templates</button>
+      <button class="chub-filter-tab">Litigation</button>
+      <button class="chub-filter-tab">Contracts</button>
+      <button class="chub-filter-tab">Research</button>
+      <button class="chub-filter-tab">Compliance</button>
+      <button class="chub-filter-tab">M&amp;A</button>
+      <button class="chub-filter-tab">Real Estate</button>
+      <button class="chub-filter-tab">Ideas</button>
+      <button class="chub-filter-tab">CLE Credits</button>
+    </div>
+
+    <div class="chub-feed-row">
+      <!-- Article feed -->
+      <div class="chub-article-list">
+
+        <div class="chub-article">
+          <div class="chub-article-avatar" style="background:var(--brand-denim)">EM</div>
+          <div class="chub-article-body">
+            <div class="chub-article-header">
+              <span class="chub-article-author">Elena Marsh</span>
+              <span class="chub-article-time">2h ago</span>
+            </div>
+            <div class="chub-article-cat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a7.53 7.53 0 0 0-7.005-6.934L12 14q-.531.015-1 .038c-3.7.181-6.716 3.268-7 6.962"/><circle cx="12" cy="7" r="4"/></g></svg>
+              Discussions &middot; Litigation
+            </div>
+            <div class="chub-article-title">Best way to track exhibit numbering across multi-party litigation?</div>
+            <p class="chub-article-excerpt">We&rsquo;re juggling exhibits across 6 related matters and keeping numbering consistent between filings is a challenge. Has anyone found a pattern that holds up when exhibits get added late&hellip;</p>
+            <div class="chub-article-footer">
+              <span class="chub-article-tag tag-q">Question</span>
+              <div class="chub-article-reactions">
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12.5a2 2 0 0 1 2-2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3a2 2 0 0 1-2-2zm13.479-4.694l-.267.86c-.218.705-.327 1.057-.243 1.336a1 1 0 0 0 .42.547c.251.158.63.158 1.39.158h.404c2.57 0 3.855 0 4.462.76q.104.131.185.277c.467.848-.064 1.991-1.126 4.277c-.974 2.098-1.462 3.147-2.366 3.764q-.132.09-.27.17c-.952.545-2.132.545-4.492.545h-.511c-2.86 0-4.289 0-5.177-.86C7 18.779 7 17.394 7 14.624v-.974c0-1.455 0-2.183.258-2.85c.259-.666.753-1.213 1.743-2.309l4.091-4.53c.103-.114.154-.17.2-.21a1.033 1.033 0 0 1 1.442.091c.04.045.083.108.17.234c.135.196.202.294.261.392c.528.871.687 1.906.446 2.89c-.027.109-.062.222-.132.448"/></svg>14</button>
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M8.5 14.5h7m-7-5H12"/><path d="M14.17 20.89c4.184-.277 7.516-3.657 7.79-7.9c.053-.83.053-1.69 0-2.52c-.274-4.242-3.606-7.62-7.79-7.899a33 33 0 0 0-4.34 0c-4.184.278-7.516 3.657-7.79 7.9a20 20 0 0 0 0 2.52c.1 1.545.783 2.976 1.588 4.184c.467.845.159 1.9-.328 2.823c-.35.665-.526.997-.385 1.237c.14.24.455.248 1.084.263c1.245.03 2.084-.322 2.75-.813c.377-.279.566-.418.696-.434s.387.09.899.3c.46.19.995.307 1.485.34c1.425.094 2.914.094 4.342 0Z"/></g></svg>7</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chub-article">
+          <div class="chub-article-avatar" style="background:var(--brand-charcoal)">OF</div>
+          <div class="chub-article-body">
+            <div class="chub-article-header">
+              <span class="chub-article-author">Owen Fitzgerald</span>
+              <span class="chub-article-time">5h ago</span>
+            </div>
+            <div class="chub-article-cat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linejoin="round" d="m15 2l.539 2.392a5.39 5.39 0 0 0 4.07 4.07L22 9l-2.392.539a5.39 5.39 0 0 0-4.07 4.07L15 16l-.539-2.392a5.39 5.39 0 0 0-4.07-4.07L8 9l2.392-.539a5.39 5.39 0 0 0 4.07-4.07zM7 12l.385 1.708a3.85 3.85 0 0 0 2.907 2.907L12 17l-1.708.385a3.85 3.85 0 0 0-2.907 2.907L7 22l-.385-1.708a3.85 3.85 0 0 0-2.907-2.907L2 17l1.708-.385a3.85 3.85 0 0 0 2.907-2.907z"/></svg>
+              What&rsquo;s New
+            </div>
+            <div class="chub-article-title">New in Elle: contract redlining assistant &mdash; August release</div>
+            <p class="chub-article-excerpt">Excited to share the August release notes. Smarter clause-level redlining suggestions powered by the new drafting engine, plus faster load times for large document sets.</p>
+            <div class="chub-article-footer">
+              <span class="chub-article-tag tag-news">Announcement</span>
+              <div class="chub-article-reactions">
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12.5a2 2 0 0 1 2-2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3a2 2 0 0 1-2-2zm13.479-4.694l-.267.86c-.218.705-.327 1.057-.243 1.336a1 1 0 0 0 .42.547c.251.158.63.158 1.39.158h.404c2.57 0 3.855 0 4.462.76q.104.131.185.277c.467.848-.064 1.991-1.126 4.277c-.974 2.098-1.462 3.147-2.366 3.764q-.132.09-.27.17c-.952.545-2.132.545-4.492.545h-.511c-2.86 0-4.289 0-5.177-.86C7 18.779 7 17.394 7 14.624v-.974c0-1.455 0-2.183.258-2.85c.259-.666.753-1.213 1.743-2.309l4.091-4.53c.103-.114.154-.17.2-.21a1.033 1.033 0 0 1 1.442.091c.04.045.083.108.17.234c.135.196.202.294.261.392c.528.871.687 1.906.446 2.89c-.027.109-.062.222-.132.448"/></svg>62</button>
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M8.5 14.5h7m-7-5H12"/><path d="M14.17 20.89c4.184-.277 7.516-3.657 7.79-7.9c.053-.83.053-1.69 0-2.52c-.274-4.242-3.606-7.62-7.79-7.899a33 33 0 0 0-4.34 0c-4.184.278-7.516 3.657-7.79 7.9a20 20 0 0 0 0 2.52c.1 1.545.783 2.976 1.588 4.184c.467.845.159 1.9-.328 2.823c-.35.665-.526.997-.385 1.237c.14.24.455.248 1.084.263c1.245.03 2.084-.322 2.75-.813c.377-.279.566-.418.696-.434s.387.09.899.3c.46.19.995.307 1.485.34c1.425.094 2.914.094 4.342 0Z"/></g></svg>23</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chub-article">
+          <div class="chub-article-avatar" style="background:var(--brand-pink); color:var(--brand-charcoal);">SR</div>
+          <div class="chub-article-body">
+            <div class="chub-article-header">
+              <span class="chub-article-author">Sonia Roop</span>
+              <span class="chub-article-time">1d ago</span>
+            </div>
+            <div class="chub-article-cat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a7.53 7.53 0 0 0-7.005-6.934L12 14q-.531.015-1 .038c-3.7.181-6.716 3.268-7 6.962"/><circle cx="12" cy="7" r="4"/></g></svg>
+              Ideas &middot; Templates
+            </div>
+            <div class="chub-article-title">Should we standardize NDA templates across practice groups?</div>
+            <p class="chub-article-excerpt">Right now each group maintains its own NDA language. A shared base template with group-specific riders could cut review time significantly &mdash; curious if others see a downside.</p>
+            <div class="chub-article-footer">
+              <span class="chub-article-tag tag-idea">Idea</span>
+              <div class="chub-article-reactions">
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12.5a2 2 0 0 1 2-2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3a2 2 0 0 1-2-2zm13.479-4.694l-.267.86c-.218.705-.327 1.057-.243 1.336a1 1 0 0 0 .42.547c.251.158.63.158 1.39.158h.404c2.57 0 3.855 0 4.462.76q.104.131.185.277c.467.848-.064 1.991-1.126 4.277c-.974 2.098-1.462 3.147-2.366 3.764q-.132.09-.27.17c-.952.545-2.132.545-4.492.545h-.511c-2.86 0-4.289 0-5.177-.86C7 18.779 7 17.394 7 14.624v-.974c0-1.455 0-2.183.258-2.85c.259-.666.753-1.213 1.743-2.309l4.091-4.53c.103-.114.154-.17.2-.21a1.033 1.033 0 0 1 1.442.091c.04.045.083.108.17.234c.135.196.202.294.261.392c.528.871.687 1.906.446 2.89c-.027.109-.062.222-.132.448"/></svg>31</button>
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M8.5 14.5h7m-7-5H12"/><path d="M14.17 20.89c4.184-.277 7.516-3.657 7.79-7.9c.053-.83.053-1.69 0-2.52c-.274-4.242-3.606-7.62-7.79-7.899a33 33 0 0 0-4.34 0c-4.184.278-7.516 3.657-7.79 7.9a20 20 0 0 0 0 2.52c.1 1.545.783 2.976 1.588 4.184c.467.845.159 1.9-.328 2.823c-.35.665-.526.997-.385 1.237c.14.24.455.248 1.084.263c1.245.03 2.084-.322 2.75-.813c.377-.279.566-.418.696-.434s.387.09.899.3c.46.19.995.307 1.485.34c1.425.094 2.914.094 4.342 0Z"/></g></svg>18</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chub-article">
+          <div class="chub-article-avatar" style="background:var(--brand-steel); color:var(--brand-charcoal);">DR</div>
+          <div class="chub-article-body">
+            <div class="chub-article-header">
+              <span class="chub-article-author">Diego Ramirez</span>
+              <span class="chub-article-time">2d ago</span>
+            </div>
+            <div class="chub-article-cat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linecap="round"><path d="M8 16.5A6.05 6.05 0 0 1 6 12a6 6 0 1 1 12 0a6.05 6.05 0 0 1-2 4.5"/><path stroke-linejoin="round" d="M12 12v4.5M9.5 19h5m-4 2.5h3M3.5 12h-1m3.484-6.024l-.75-.746m12.786.746l.75-.746M21.5 12h-1M12 2.5v1"/></g></svg>
+              Practice Tips
+            </div>
+            <div class="chub-article-title">Tip: use saved search filters to speed up due diligence review</div>
+            <p class="chub-article-excerpt">Setting up a saved filter for change-of-control clauses cut our first-pass DD review time by almost half on the last deal. Happy to share the filter set if useful.</p>
+            <div class="chub-article-footer">
+              <span class="chub-article-tag tag-tip">Tip</span>
+              <div class="chub-article-reactions">
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12.5a2 2 0 0 1 2-2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3a2 2 0 0 1-2-2zm13.479-4.694l-.267.86c-.218.705-.327 1.057-.243 1.336a1 1 0 0 0 .42.547c.251.158.63.158 1.39.158h.404c2.57 0 3.855 0 4.462.76q.104.131.185.277c.467.848-.064 1.991-1.126 4.277c-.974 2.098-1.462 3.147-2.366 3.764q-.132.09-.27.17c-.952.545-2.132.545-4.492.545h-.511c-2.86 0-4.289 0-5.177-.86C7 18.779 7 17.394 7 14.624v-.974c0-1.455 0-2.183.258-2.85c.259-.666.753-1.213 1.743-2.309l4.091-4.53c.103-.114.154-.17.2-.21a1.033 1.033 0 0 1 1.442.091c.04.045.083.108.17.234c.135.196.202.294.261.392c.528.871.687 1.906.446 2.89c-.027.109-.062.222-.132.448"/></svg>45</button>
+                <button class="chub-article-reaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M8.5 14.5h7m-7-5H12"/><path d="M14.17 20.89c4.184-.277 7.516-3.657 7.79-7.9c.053-.83.053-1.69 0-2.52c-.274-4.242-3.606-7.62-7.79-7.899a33 33 0 0 0-4.34 0c-4.184.278-7.516 3.657-7.79 7.9a20 20 0 0 0 0 2.52c.1 1.545.783 2.976 1.588 4.184c.467.845.159 1.9-.328 2.823c-.35.665-.526.997-.385 1.237c.14.24.455.248 1.084.263c1.245.03 2.084-.322 2.75-.813c.377-.279.566-.418.696-.434s.387.09.899.3c.46.19.995.307 1.485.34c1.425.094 2.914.094 4.342 0Z"/></g></svg>12</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Aside -->
+      <div class="chub-aside">
+        <section class="card">
+          <div class="chub-widget-title">Trending topics</div>
+          <div class="chub-tag-cloud">
+            <span class="chub-tag-pill">Litigation</span>
+            <span class="chub-tag-pill">Contracts</span>
+            <span class="chub-tag-pill">M&amp;A</span>
+            <span class="chub-tag-pill">Compliance</span>
+            <span class="chub-tag-pill">Templates</span>
+            <span class="chub-tag-pill">Research</span>
+            <span class="chub-tag-pill">Real Estate</span>
+            <span class="chub-tag-pill">Employment Law</span>
+            <span class="chub-tag-pill">CLE</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="chub-widget-title">Upcoming events</div>
+          <div class="chub-event-list">
+            <div class="chub-event-item">
+              <div class="chub-event-date"><span class="d serif">30</span><span class="m">Aug</span></div>
+              <div>
+                <div class="chub-event-name">Redlining at Scale: AI in Contract Review</div>
+                <div class="chub-event-meta">Webinar &middot; 12:00 PM</div>
+              </div>
+            </div>
+            <div class="chub-event-item">
+              <div class="chub-event-date"><span class="d serif">5</span><span class="m">Sep</span></div>
+              <div>
+                <div class="chub-event-name">Litigation Bootcamp: Exhibit Management</div>
+                <div class="chub-event-meta">Workshop &middot; 2:00 PM</div>
+              </div>
+            </div>
+            <div class="chub-event-item">
+              <div class="chub-event-date"><span class="d serif">12</span><span class="m">Sep</span></div>
+              <div>
+                <div class="chub-event-name">Fall CLE Series Kickoff</div>
+                <div class="chub-event-meta">Live session &middot; 10:00 AM</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Featured topics -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Featured topics</span>
+    </div>
+    <div class="chub-featured-row">
+      <div class="chub-featured-card">
+        <div class="chub-featured-tag">Featured Discussion</div>
+        <div class="chub-featured-title">New to the Hub? Here&rsquo;s how to get the most out of it</div>
+        <p class="chub-featured-desc">Start here &mdash; explore precedent, join a group, and discover the best drafting tips from top contributors.</p>
+        <div class="chub-featured-footer">
+          <span class="chub-featured-meta"><span>182 upvotes</span><span>64 replies</span></span>
+        </div>
+        <a href="#" class="chub-featured-cta">Join thread &rarr;</a>
+      </div>
+      <div class="chub-featured-card">
+        <div class="chub-featured-tag">Top Idea</div>
+        <div class="chub-featured-title">Matter sub-tasks in list view &mdash; community-voted feature request</div>
+        <p class="chub-featured-desc">One of our most upvoted ideas is now on the product roadmap. Share your use case and help shape the final implementation.</p>
+        <div class="chub-featured-footer">
+          <span class="chub-featured-meta"><span>340 upvotes</span><span>91 replies</span></span>
+        </div>
+        <a href="#" class="chub-featured-cta">Read more &rarr;</a>
+      </div>
+      <div class="chub-featured-card">
+        <div class="chub-featured-tag">Top Article</div>
+        <div class="chub-featured-title">Contributing Guide &mdash; share your playbooks with the community</div>
+        <p class="chub-featured-desc">Learn how to write high-quality posts, format them for readability, and get them featured in the weekly digest.</p>
+        <div class="chub-featured-footer">
+          <span class="chub-featured-meta"><span>110 upvotes</span><span>28 replies</span></span>
+        </div>
+        <a href="#" class="chub-featured-cta">Read article &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Top groups -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Top groups</span>
+      <a href="#" class="chub-section-link">View all groups</a>
+    </div>
+    <div class="chub-groups-grid">
+      <div class="chub-group-card">
+        <div class="chub-group-banner"><img src="img/gradient-1-plain.png" alt="" /></div>
+        <div class="chub-group-body">
+          <div class="chub-group-name">Power Users</div>
+          <p class="chub-group-desc">Advanced tips, shortcuts, and custom setups shared by our most productive practice groups.</p>
+          <div class="chub-group-footer">
+            <span class="chub-group-members">1,240 members</span>
+            <button class="chub-group-join">Join group</button>
+          </div>
+        </div>
+      </div>
+      <div class="chub-group-card">
+        <div class="chub-group-banner"><img src="img/gradient-4.svg" alt="" /></div>
+        <div class="chub-group-body">
+          <div class="chub-group-name">Precedent Templates</div>
+          <p class="chub-group-desc">Share and discover reusable clause libraries, playbooks, and automation recipes.</p>
+          <div class="chub-group-footer">
+            <span class="chub-group-members">892 members</span>
+            <button class="chub-group-join">Join group</button>
+          </div>
+        </div>
+      </div>
+      <div class="chub-group-card">
+        <div class="chub-group-banner"><img src="img/gradient-3-plain.png" alt="" /></div>
+        <div class="chub-group-body">
+          <div class="chub-group-name">Ideas &amp; Feedback</div>
+          <p class="chub-group-desc">Submit, vote on, and discuss product ideas directly with the product team.</p>
+          <div class="chub-group-footer">
+            <span class="chub-group-members">657 members</span>
+            <button class="chub-group-join">Join group</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Need more help -->
+    <div class="chub-section-head">
+      <span class="chub-section-title">Need more help?</span>
+    </div>
+    <div class="chub-help-grid">
+      <div class="chub-help-card">
+        <div class="chub-help-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8m-8-4h4m1-10.5V3c0 2.828 0 4.243.879 5.121C14.757 9 16.172 9 19 9h.5m.5 1.657V14c0 3.771 0 5.657-1.172 6.828S15.771 22 12 22s-5.657 0-6.828-1.172S4 17.771 4 14V9.456c0-3.245 0-4.868.886-5.967a4 4 0 0 1 .603-.603C6.59 2 8.211 2 11.456 2c.705 0 1.058 0 1.381.114q.1.036.197.082c.31.148.559.397 1.058.896l4.736 4.736c.579.578.867.868 1.02 1.235c.152.368.152.776.152 1.594"/></svg></div>
+        <div class="chub-help-title">Documentation</div>
+        <p class="chub-help-desc">Explore setup guides, permissions reference, and integration walkthroughs for your IT team.</p>
+        <a href="#" class="chub-help-link">Browse docs &rarr;</a>
+      </div>
+      <div class="chub-help-card">
+        <div class="chub-help-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M8.5 14.5h7m-7-5H12"/><path d="M14.17 20.89c4.184-.277 7.516-3.657 7.79-7.9c.053-.83.053-1.69 0-2.52c-.274-4.242-3.606-7.62-7.79-7.899a33 33 0 0 0-4.34 0c-4.184.278-7.516 3.657-7.79 7.9a20 20 0 0 0 0 2.52c.1 1.545.783 2.976 1.588 4.184c.467.845.159 1.9-.328 2.823c-.35.665-.526.997-.385 1.237c.14.24.455.248 1.084.263c1.245.03 2.084-.322 2.75-.813c.377-.279.566-.418.696-.434s.387.09.899.3c.46.19.995.307 1.485.34c1.425.094 2.914.094 4.342 0Z"/></g></svg></div>
+        <div class="chub-help-title">Contact support</div>
+        <p class="chub-help-desc">Open a ticket, chat with our support team, or schedule a call with your dedicated success manager.</p>
+        <a href="#" class="chub-help-link">Get in touch &rarr;</a>
+      </div>
+      <div class="chub-help-card">
+        <div class="chub-help-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3.5H6.6c-2.168 0-3.252 0-3.926.674C2 4.847 2 5.93 2 8.1v5.3c0 2.168 0 3.253.674 3.926C3.347 18 4.43 18 6.6 18h2.35A3.11 3.11 0 0 1 12 20.5v-15c-.944-1.259-2-2-4-2m8 0h1.4c2.168 0 3.252 0 3.926.674C22 4.847 22 5.93 22 8.1v5.3c0 2.168 0 3.253-.674 3.926C20.653 18 19.568 18 17.4 18h-2.35A3.11 3.11 0 0 0 12 20.5v-15c.944-1.259 2-2 4-2"/></svg></div>
+        <div class="chub-help-title">Resources</div>
+        <p class="chub-help-desc">Download matter templates, onboarding checklists, and drafting frameworks curated by our team.</p>
+        <a href="#" class="chub-help-link">Explore library &rarr;</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="theme.js"></script>
+<script src="community-hub.js"></script>
+</body>
+</html>

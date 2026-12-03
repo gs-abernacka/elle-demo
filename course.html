@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Course &middot; Elle Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var wantsDark = saved === 'dark';
+    if (wantsDark) document.documentElement.classList.add('dark');
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+  <main class="main" style="max-width: 78%; padding-top: 0;">
+
+    <div class="topbar-app" style="margin: 0 -40px 28px -40px;">
+      <div class="topbar-brand">
+        <a class="topbar-brand-logo" href="index.html" style="display:flex; align-items:center;" title="Elle">
+          <img src="img/logo-elle.svg" alt="Elle" width="287" height="110" style="height: 22px; width: auto; display: block;">
+        </a>
+        <span style="width:1px; height:18px; background:var(--card-border); margin:0 6px;"></span>
+        Elle Academy
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 12a5 5 0 1 1-10.001 0a5 5 0 0 1 10 0m-4.874-8.75H12m.124 17.5H12m8.751-8.625V12m-17.5.125V12m15.025-6.099l-.088-.088M5.9 18.275l-.089-.088m12.287.089l.088-.089M5.724 5.901l.089-.088M12.25 3.25a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 17.5a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m8.5-8.5a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m-17.5 0a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m15.114-6.26a.25.25 0 1 1-.354-.354a.25.25 0 0 1 .354.353M5.989 18.362a.25.25 0 1 1-.354-.353a.25.25 0 0 1 .354.353m12.021.001a.25.25 0 1 1 .354-.354a.25.25 0 0 1-.354.354M5.636 5.99a.25.25 0 1 1 .353-.354a.25.25 0 0 1-.353.354"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path d="M21.099 7.845a3.5 3.5 0 1 1-4.943-4.943m0 0a10.04 10.04 0 0 1 4.943 4.943A10 10 0 0 1 22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2c1.483 0 2.89.323 4.155.901Z"/><path d="M16 16a2 2 0 1 1-4 0a2 2 0 0 1 4 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.13 14h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m2.874-6h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></svg>
+        </button>
+        <span class="avatar-topbar">SH</span>
+      </div>
+    </div>
+
+    <a class="subpage-back" href="academy.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.5 12.002H19m-8 6s-6-4.419-6-6s6-6 6-6"/></svg>
+      Back to Academy
+    </a>
+
+    <div class="course-hero-grid">
+      <div class="course-hero-img"><img id="crsImg" src="" alt="" /></div>
+      <div>
+        <h1 class="course-hero-title" id="crsTitle"></h1>
+        <p class="course-hero-subtitle" id="crsSubtitle"></p>
+        <div class="course-hero-actions">
+          <button class="btn btn-primary" id="crsCta">Register</button>
+          <button class="icon-btn-sm" title="Save for later"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17.8V9.5c0-3.273 0-4.909 1.318-5.955C6.636 2.5 8.758 2.5 13 2.5s6.364 0 7.682 1.045C22 4.591 22 6.227 22 9.5v8.3c0 2.516 0 3.774-.786 4.242c-1.554.927-4.415-1.365-5.831-2.198c-.814-.48-1.221-.72-1.671-.729c-.455-.008-.867.216-1.694.665l-2.926 1.588C7.185 22.331 5.375 23.313 4.42 22.588C3.5 21.892 3.5 20.483 3.5 17.663"/></svg></button>
+        </div>
+        <div class="subpage-signin">Already registered? <a href="#">Sign in</a></div>
+        <div class="course-partof" id="crsPartOf" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+          Also available as part of: <a href="#" id="crsPartOfLink"></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="course-divider">
+
+    <div class="course-content-grid">
+      <div>
+        <div class="course-about-title">About this course</div>
+        <p class="course-about-text" id="crsAbout"></p>
+      </div>
+      <div>
+        <div class="course-curriculum-head">
+          <h2>Curriculum</h2>
+          <span id="crsDuration"></span>
+        </div>
+        <div id="crsCurriculum"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 40px;">
+      <section>
+        <div class="chub-widget-title">Starting with Elle AI</div>
+        <div class="acad-footer-links">
+          <a href="#">Elle AI Platform</a>
+          <a href="#">Pricing</a>
+          <a href="#">Free Trial</a>
+          <a href="#">Contact Sales</a>
+        </div>
+      </section>
+      <section>
+        <div class="chub-widget-title">Help &amp; Support</div>
+        <div class="acad-footer-links">
+          <a href="#">Elle Support</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Elle Platform Status</a>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script src="theme.js"></script>
+<script src="subpage-data.js"></script>
+<script>
+  (function () {
+    const ICONS = {
+      video: '<path d="M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z"/><path stroke-linecap="round" d="M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941"/><circle cx="11.5" cy="9.5" r="1.5"/>',
+      document: '<path d="M4 6a2 2 0 0 1 2-2h7l5 5v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/><path d="M13 4v4a1 1 0 0 0 1 1h4"/><path d="M8 13h8M8 17h5"/>',
+      quiz: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12.5l2.5 2.5L16 9"/>',
+      live: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+      rate: '<path d="M12 3l2.6 5.6L21 9.3l-4.5 4.2 1.2 6.1L12 16.9l-5.7 2.7 1.2-6.1L3 9.3l6.4-.7L12 3Z"/>'
+    };
+    const icon = (type) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[type]}</svg>`;
+
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('item') || 'practitioner';
+    const data = COURSES[slug] || COURSES['practitioner'];
+
+    document.title = data.title + ' · Elle Academy';
+    document.getElementById('crsImg').src = 'img/' + data.img;
+    document.getElementById('crsTitle').innerHTML = data.title;
+    document.getElementById('crsSubtitle').innerHTML = data.subtitle;
+    document.getElementById('crsAbout').innerHTML = data.about;
+    document.getElementById('crsDuration').textContent = '(' + data.duration + ')';
+
+    if (data.partOf) {
+      const partOfEl = document.getElementById('crsPartOf');
+      partOfEl.style.display = 'flex';
+      const link = document.getElementById('crsPartOfLink');
+      link.href = data.partOf.href;
+      link.textContent = data.partOf.title;
+    }
+
+    const sections = data.curriculum.map((section, si) => {
+      let items = section.items;
+      const isLast = si === data.curriculum.length - 1;
+      if (isLast) items = items.concat([{ type: 'rate', title: 'Rate ' + data.title }]);
+      return `
+        <div class="course-section-title">${section.section}</div>
+        ${items.map(item => `
+          <div class="course-item">
+            ${icon(item.type)}
+            <span>${item.title}</span>
+            ${item.duration ? `<span class="course-item-duration">(${item.duration})</span>` : ''}
+          </div>
+        `).join('')}
+      `;
+    }).join('');
+    document.getElementById('crsCurriculum').innerHTML = sections;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Command Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var wantsDark = saved === 'dark';
+    if (wantsDark) document.documentElement.classList.add('dark');
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+
+  <!-- Main -->
+  <main class="main">
+    <div class="main-header">
+      <h1 class="serif">Command Center</h1>
+      <div class="header-actions">
+        <a class="community-hub-cta" href="community-hub.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 7a4 4 0 1 1-8 0a4 4 0 0 1 8 0M8 11a3 3 0 0 1 0-6m6.5 9C9.813 14 7 16.5 7 19c0 1.105.84 2 1.875 2h11.25C21.16 21 22 20.105 22 19c0-2.5-2.812-5-7.5-5M4 20h-.5c-.828 0-1.5-.768-1.5-1.715c0-1.612 1.273-3.224 3.5-3.924"/></svg>
+          <span>Community Hub</span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 12a5 5 0 1 1-10.001 0a5 5 0 0 1 10 0m-4.874-8.75H12m.124 17.5H12m8.751-8.625V12m-17.5.125V12m15.025-6.099l-.088-.088M5.9 18.275l-.089-.088m12.287.089l.088-.089M5.724 5.901l.089-.088M12.25 3.25a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 17.5a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m8.5-8.5a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m-17.5 0a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m15.114-6.26a.25.25 0 1 1-.354-.354a.25.25 0 0 1 .354.353M5.989 18.362a.25.25 0 1 1-.354-.353a.25.25 0 0 1 .354.353m12.021.001a.25.25 0 1 1 .354-.354a.25.25 0 0 1-.354.354M5.636 5.99a.25.25 0 1 1 .353-.354a.25.25 0 0 1-.353.354"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path d="M21.099 7.845a3.5 3.5 0 1 1-4.943-4.943m0 0a10.04 10.04 0 0 1 4.943 4.943A10 10 0 0 1 22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2c1.483 0 2.89.323 4.155.901Z"/><path d="M16 16a2 2 0 1 1-4 0a2 2 0 0 1 4 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.13 14h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m2.874-6h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></svg>
+        </button>
+        <button class="btn">View all analytics</button>
+        <button class="btn btn-primary" id="exploreBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path stroke-linejoin="round" d="m15 2l.539 2.392a5.39 5.39 0 0 0 4.07 4.07L22 9l-2.392.539a5.39 5.39 0 0 0-4.07 4.07L15 16l-.539-2.392a5.39 5.39 0 0 0-4.07-4.07L8 9l2.392-.539a5.39 5.39 0 0 0 4.07-4.07zM7 12l.385 1.708a3.85 3.85 0 0 0 2.907 2.907L12 17l-1.708.385a3.85 3.85 0 0 0-2.907 2.907L7 22l-.385-1.708a3.85 3.85 0 0 0-2.907-2.907L2 17l1.708-.385a3.85 3.85 0 0 0 2.907-2.907z"/></svg>
+          Explore analytics
+        </button>
+      </div>
+    </div>
+
+    <div class="banner">
+      <span class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path stroke-linejoin="round" d="m15 2l.539 2.392a5.39 5.39 0 0 0 4.07 4.07L22 9l-2.392.539a5.39 5.39 0 0 0-4.07 4.07L15 16l-.539-2.392a5.39 5.39 0 0 0-4.07-4.07L8 9l2.392-.539a5.39 5.39 0 0 0 4.07-4.07zM7 12l.385 1.708a3.85 3.85 0 0 0 2.907 2.907L12 17l-1.708.385a3.85 3.85 0 0 0-2.907 2.907L7 22l-.385-1.708a3.85 3.85 0 0 0-2.907-2.907L2 17l1.708-.385a3.85 3.85 0 0 0 2.907-2.907z"/></svg></span>
+      <span>There are 15 recommended actions to boost adoption across your workspace</span>
+      <button class="close">✕</button>
+    </div>
+
+    <section class="card digest-card">
+      <div class="digest-glow"></div>
+      <div class="eyebrow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path stroke-linejoin="round" d="m15 2l.539 2.392a5.39 5.39 0 0 0 4.07 4.07L22 9l-2.392.539a5.39 5.39 0 0 0-4.07 4.07L15 16l-.539-2.392a5.39 5.39 0 0 0-4.07-4.07L8 9l2.392-.539a5.39 5.39 0 0 0 4.07-4.07zM7 12l.385 1.708a3.85 3.85 0 0 0 2.907 2.907L12 17l-1.708.385a3.85 3.85 0 0 0-2.907 2.907L7 22l-.385-1.708a3.85 3.85 0 0 0-2.907-2.907L2 17l1.708-.385a3.85 3.85 0 0 0 2.907-2.907z"/></svg>
+        Weekly digest
+      </div>
+      <h2 class="serif digest-headline">Your usage, summarized</h2>
+      <p class="digest-body">Active users are up 8% and product usage rose 5% this week &mdash; but Email and Reports adoption still lag your peer average. Consider prompting your Support and Finance teams to try the new Automations.</p>
+      <div class="digest-footer">
+        <button class="btn-enable" style="display:inline-flex; align-items:center; gap:8px;">
+          Read digest
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 12H5m8 6s6-4.419 6-6s-6-6-6-6"/></svg>
+        </button>
+        <span class="digest-meta">Generated automatically &middot; 2m ago</span>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Active users chart -->
+      <section class="card">
+        <div class="card-top">
+          <div>
+            <div class="stat-value">305<span class="pill-up">↑ 8%</span></div>
+            <div class="stat-label">Active users</div>
+          </div>
+          <div class="card-controls">
+            <span class="dropdown">Weekly <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9s-4.419 6-6 6s-6-6-6-6"/></svg></span>
+            <span class="dropdown">This week <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9s-4.419 6-6 6s-6-6-6-6"/></svg></span>
+            <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h3M3 17h6m9 0h3M15 7h6"/><path d="M6 7c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C7.602 4 8.068 4 9 4s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C12 5.602 12 6.068 12 7s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C10.398 10 9.932 10 9 10s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C6 8.398 6 7.932 6 7Zm6 10c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C13.602 14 14.068 14 15 14s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C18 15.602 18 16.068 18 17s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C16.398 20 15.932 20 15 20s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C12 18.398 12 17.932 12 17Z"/></g></svg></button>
+            <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17c0 .93 0 1.395.102 1.777a3 3 0 0 0 2.121 2.121C5.605 21 6.07 21 7 21h10c.93 0 1.395 0 1.776-.102a3 3 0 0 0 2.122-2.121C21 18.395 21 17.93 21 17m-4.5-5.5S13.186 16 12 16s-4.5-4.5-4.5-4.5M12 15V3"/></svg></button>
+          </div>
+        </div>
+        <div class="chart-area" id="activeUsersChart"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--bar-dark)"></span>Your org</span>
+          <span><span class="dot" style="background:var(--bar-light)"></span>Peer orgs</span>
+        </div>
+      </section>
+
+      <!-- Product usage chart -->
+      <section class="card">
+        <div class="card-top">
+          <div>
+            <div class="stat-value">65%<span class="pill-up">↑ 5%</span></div>
+            <div class="stat-label">percentage of users who used each product</div>
+          </div>
+          <div class="card-controls">
+            <span class="dropdown">This week <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9s-4.419 6-6 6s-6-6-6-6"/></svg></span>
+            <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h3M3 17h6m9 0h3M15 7h6"/><path d="M6 7c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C7.602 4 8.068 4 9 4s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C12 5.602 12 6.068 12 7s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C10.398 10 9.932 10 9 10s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C6 8.398 6 7.932 6 7Zm6 10c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C13.602 14 14.068 14 15 14s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C18 15.602 18 16.068 18 17s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C16.398 20 15.932 20 15 20s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C12 18.398 12 17.932 12 17Z"/></g></svg></button>
+            <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17c0 .93 0 1.395.102 1.777a3 3 0 0 0 2.121 2.121C5.605 21 6.07 21 7 21h10c.93 0 1.395 0 1.776-.102a3 3 0 0 0 2.122-2.121C21 18.395 21 17.93 21 17m-4.5-5.5S13.186 16 12 16s-4.5-4.5-4.5-4.5M12 15V3"/></svg></button>
+          </div>
+        </div>
+        <div class="chart-area" id="productUsageChart"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--bar-dark)"></span>Your org</span>
+          <span><span class="dot" style="background:var(--bar-light)"></span>Peer orgs</span>
+          <span><span class="dot" style="background:var(--bar-attention)"></span>Needs attention</span>
+        </div>
+      </section>
+
+      <!-- Top departments -->
+      <section class="card">
+        <div class="legend-row">
+          <div>
+            <h3 class="card-title">Top departments</h3>
+            <p class="card-subtitle">Based on the percentage of active users out of total users</p>
+          </div>
+        </div>
+        <div class="bar-list" id="practiceGroups"></div>
+        <div class="card-controls" style="margin-top:16px; justify-content:flex-end;">
+          <span class="dropdown">This week <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9s-4.419 6-6 6s-6-6-6-6"/></svg></span>
+          <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h3M3 17h6m9 0h3M15 7h6"/><path d="M6 7c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C7.602 4 8.068 4 9 4s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C12 5.602 12 6.068 12 7s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C10.398 10 9.932 10 9 10s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C6 8.398 6 7.932 6 7Zm6 10c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C13.602 14 14.068 14 15 14s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C18 15.602 18 16.068 18 17s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C16.398 20 15.932 20 15 20s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C12 18.398 12 17.932 12 17Z"/></g></svg></button>
+          <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17c0 .93 0 1.395.102 1.777a3 3 0 0 0 2.121 2.121C5.605 21 6.07 21 7 21h10c.93 0 1.395 0 1.776-.102a3 3 0 0 0 2.122-2.121C21 18.395 21 17.93 21 17m-4.5-5.5S13.186 16 12 16s-4.5-4.5-4.5-4.5M12 15V3"/></svg></button>
+        </div>
+      </section>
+
+      <!-- Top power users -->
+      <section class="card">
+        <div class="legend-row">
+          <div>
+            <h3 class="card-title">Top power users</h3>
+            <p class="card-subtitle">Based on number of active days</p>
+          </div>
+        </div>
+        <div class="bar-list" id="powerUsers"></div>
+        <div class="card-controls" style="margin-top:16px; justify-content:flex-end;">
+          <span class="dropdown">This month <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9s-4.419 6-6 6s-6-6-6-6"/></svg></span>
+          <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h3M3 17h6m9 0h3M15 7h6"/><path d="M6 7c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C7.602 4 8.068 4 9 4s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C12 5.602 12 6.068 12 7s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C10.398 10 9.932 10 9 10s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C6 8.398 6 7.932 6 7Zm6 10c0-.932 0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C13.602 14 14.068 14 15 14s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C18 15.602 18 16.068 18 17s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C16.398 20 15.932 20 15 20s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C12 18.398 12 17.932 12 17Z"/></g></svg></button>
+          <button class="icon-btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17c0 .93 0 1.395.102 1.777a3 3 0 0 0 2.121 2.121C5.605 21 6.07 21 7 21h10c.93 0 1.395 0 1.776-.102a3 3 0 0 0 2.122-2.121C21 18.395 21 17.93 21 17m-4.5-5.5S13.186 16 12 16s-4.5-4.5-4.5-4.5M12 15V3"/></svg></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom:20px;">
+      <div class="legend-row">
+        <div>
+          <h3 class="card-title">This week&rsquo;s activity</h3>
+          <p class="card-subtitle">Daily active sessions across your organization</p>
+        </div>
+        <div class="card-controls">
+          <button class="cal-nav-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6s-6 4.419-6 6s6 6 6 6"/></svg></button>
+          <button class="cal-today-btn">Today</button>
+          <button class="cal-nav-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6s6 4.419 6 6s-6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="week-grid" id="weekStrip"></div>
+    </section>
+
+    <!-- Recommended actions -->
+    <div class="section-title">Recommended actions</div>
+    <div class="recommended">
+      <div class="rec-tabs" id="recTabs">
+        <div class="rec-tab active" data-tab="releases">
+          <div class="rec-tab-head">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linejoin="round" d="m15 2l.539 2.392a5.39 5.39 0 0 0 4.07 4.07L22 9l-2.392.539a5.39 5.39 0 0 0-4.07 4.07L15 16l-.539-2.392a5.39 5.39 0 0 0-4.07-4.07L8 9l2.392-.539a5.39 5.39 0 0 0 4.07-4.07zM7 12l.385 1.708a3.85 3.85 0 0 0 2.907 2.907L12 17l-1.708.385a3.85 3.85 0 0 0-2.907 2.907L7 22l-.385-1.708a3.85 3.85 0 0 0-2.907-2.907L2 17l1.708-.385a3.85 3.85 0 0 0 2.907-2.907z"/></svg>
+            New releases
+          </div>
+          <div class="rec-tab-progress">0/4 completed
+            <span class="progress-track"><span class="progress-fill" style="width:2%"></span></span>
+          </div>
+        </div>
+        <div class="rec-tab" data-tab="config">
+          <div class="rec-tab-head">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path d="M16.308 4.384c-.59 0-.886 0-1.155-.1l-.111-.046c-.261-.12-.47-.328-.888-.746c-.962-.962-1.443-1.443-2.034-1.488a2 2 0 0 0-.24 0c-.591.045-1.072.526-2.034 1.488c-.418.418-.627.627-.888.746l-.11.046c-.27.1-.565.1-1.156.1h-.11c-1.507 0-2.261 0-2.73.468s-.468 1.223-.468 2.73v.11c0 .59 0 .886-.1 1.155q-.022.057-.046.111c-.12.261-.328.47-.746.888c-.962.962-1.443 1.443-1.488 2.034a2 2 0 0 0 0 .24c.045.591.526 1.072 1.488 2.034c.418.418.627.627.746.888q.025.054.046.11c.1.27.1.565.1 1.156v.11c0 1.507 0 2.261.468 2.73s1.223.468 2.73.468h.11c.59 0 .886 0 1.155.1q.057.021.111.046c.261.12.47.328.888.746c.962.962 1.443 1.443 2.034 1.488q.12.009.24 0c.591-.045 1.072-.526 2.034-1.488c.418-.418.627-.626.888-.746q.054-.025.11-.046c.27-.1.565-.1 1.156-.1h.11c1.507 0 2.261 0 2.73-.468s.468-1.223.468-2.73v-.11c0-.59 0-.886.1-1.155q.021-.057.046-.111c.12-.261.328-.47.746-.888c.962-.962 1.443-1.443 1.488-2.034q.009-.12 0-.24c-.045-.591-.526-1.072-1.488-2.034c-.418-.418-.626-.627-.746-.888l-.046-.11c-.1-.27-.1-.565-.1-1.156v-.11c0-1.507 0-2.261-.468-2.73s-1.223-.468-2.73-.468z"/><path d="M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0Z"/></g></svg>
+            Configurations
+          </div>
+          <div class="rec-tab-progress">2/8 completed
+            <span class="progress-track"><span class="progress-fill" style="width:25%"></span></span>
+          </div>
+        </div>
+        <div class="rec-tab" data-tab="users">
+          <div class="rec-tab-head">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a7.53 7.53 0 0 0-7.005-6.934L12 14q-.531.015-1 .038c-3.7.181-6.716 3.268-7 6.962"/><circle cx="12" cy="7" r="4"/></g></svg>
+            Users &amp; permissions
+          </div>
+          <div class="rec-tab-progress">4/8 completed
+            <span class="progress-track"><span class="progress-fill" style="width:50%"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-detail">
+        <h2 class="serif">New releases</h2>
+        <p>Enable the latest features from our product team.</p>
+        <div class="progress-row">0/4 completed
+          <span class="progress-track"><span class="progress-fill" style="width:2%"></span></span>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature-row">
+            <div class="feature-main">
+              <div class="feature-title-row"><span class="name">Shared spaces</span><span class="usage-pill">Used by 60% of peer orgs</span></div>
+              <p class="feature-desc">Enable Shared Spaces to let teams and external collaborators work together securely without compromising confidentiality.</p>
+            </div>
+            <button class="btn-enable">Enable</button>
+          </div>
+          <div class="feature-row">
+            <div class="feature-main">
+              <div class="feature-title-row"><span class="name">Web search</span><span class="usage-pill">Used by 90% of peer orgs</span></div>
+              <p class="feature-desc">Enable agentic search to improve every query by iteratively searching your sources instead of relying on a single pass.</p>
+            </div>
+            <button class="btn-enable">Enable</button>
+          </div>
+          <div class="feature-row">
+            <div class="feature-main">
+              <div class="feature-title-row"><span class="name">Email assistant</span><span class="usage-pill">Used by 80% of peer orgs</span></div>
+              <p class="feature-desc">Enable the Email assistant, which lets you get reliable answers right from your inbox. No need to switch tools, and everything stays secure.</p>
+            </div>
+            <button class="btn-enable">Enable</button>
+          </div>
+          <div class="feature-row">
+            <div class="feature-main">
+              <div class="feature-title-row"><span class="name">Document templates</span><span class="usage-pill">Used by 75% of peer orgs</span></div>
+              <p class="feature-desc">Enable Document templates to generate presentations and documents in your organization&rsquo;s preferred format, language, and style, so everything feels consistent.</p>
+            </div>
+            <button class="btn-enable">Enable</button>
+          </div>
+        </div>
+        <a class="read-more" href="#">Read more about our releases ↗</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Explore analytics slide-over -->
+<div class="overlay" id="overlay"></div>
+<aside class="explore-panel" id="explorePanel">
+  <div class="explore-header">
+    <span>Explore analytics</span>
+    <span class="icons">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2 2"/></g></svg>
+      <button class="icon-btn-sm" id="closeExplore" style="color:inherit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18m12 0L6 6"/></svg></button>
+    </span>
+  </div>
+  <div class="explore-body">
+    <h2 class="serif">Explore your<br/>analytics</h2>
+    <div class="chip-list">
+      <div class="chip">Analyze usage in Sales</div>
+      <div class="chip">Identify top users in low-adoption teams</div>
+      <div class="chip">Find users that need support</div>
+      <div class="chip">Generate a presentation on usage</div>
+    </div>
+  </div>
+  <div class="explore-footer">
+    <div class="ask-box">
+      <input type="text" placeholder="Ask about your analytics" />
+      <div class="ask-box-icons">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linecap="round"><path d="m9.143 10.691l.207-.207a5.067 5.067 0 1 1 7.166 7.166l-2.866 2.866a5.067 5.067 0 1 1-7.166-7.166l.464-.464"/><path d="m17.052 11.114l.464-.464a5.067 5.067 0 1 0-7.166-7.166L7.484 6.35a5.067 5.067 0 1 0 7.166 7.166l.207-.207"/></g></svg>
+        <div class="right">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path stroke-linecap="round" stroke-linejoin="round" d="M7 21v-3m10 3v-6m0-9V3M7 9V3"/><path d="M7 18c-.932 0-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C4 16.398 4 15.932 4 15s0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C5.602 12 6.068 12 7 12s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C10 13.602 10 14.068 10 15s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C8.398 18 7.932 18 7 18Zm10-6c-.932 0-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C14 10.398 14 9.932 14 9s0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C15.602 6 16.068 6 17 6s1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C20 7.602 20 8.068 20 9s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C18.398 12 17.932 12 17 12Z"/></g></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 6.5a4.5 4.5 0 0 1 9 0v5a4.5 4.5 0 1 1-9 0zM11.5 19h-.417A7.18 7.18 0 0 1 4 13m7.5 6h.417A7.18 7.18 0 0 0 19 13m-7.5 6v3"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer">This assistant only has access to your usage data and can only answer questions against it</p>
+  </div>
+</aside>
+
+<script src="theme.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
