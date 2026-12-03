@@ -81,8 +81,14 @@
       return { open: D.matters.filter(function (m) { return m.status !== 'Executed'; }).length, dec: D.decisions.length, running: running, risks: risks, near: nearestDue() };
     }
     function parts(f) {
-      var p = [{ b: '1,126 new documents' }, ' arrived in ', { l: 'Bruiser Capital v. Reese Inc.', m: 'matter:bruiser' }, ', and Elle found three emails that contradict the March timeline.'];
-      if (f.near) p.push(' The closest deadline is ', { b: f.near.due }, ' — ', { l: f.near.dueLabel.charAt(0).toLowerCase() + f.near.dueLabel.slice(1) + ' on ' + f.near.name.split(' — ')[0], m: 'matter:' + f.near.id }, '.');
+      var p = [{ b: '1,126 new documents' }, ' arrived in ', { l: 'Bruiser Capital v. Reese Inc.', m: 'matter:bruiser' }, ', and Elle found three emails that contradict the March timeline. '];
+      var first = D.decisions[0];
+      if (first) {
+        var fm = D.matters.filter(function (m) { return m.id === first.matter; })[0];
+        p.push('Elle has prepared ', { b: f.dec + (f.dec === 1 ? ' item' : ' items') }, ' for your approval, starting with ', { l: first.title.charAt(0).toLowerCase() + first.title.slice(1) + ' on ' + fm.name.split(' — ')[0], m: 'decision:' + first.id }, '. ');
+      } else p.push('Nothing is waiting on your approval right now. ');
+      if (f.near) p.push('The closest deadline is ', { b: f.near.due }, ' — ', { l: f.near.dueLabel.charAt(0).toLowerCase() + f.near.dueLabel.slice(1) + ' on ' + f.near.name.split(' — ')[0], m: 'matter:' + f.near.id }, '. ');
+      p.push('Elle has ', { b: f.running + (f.running === 1 ? ' agent' : ' agents') }, ' working across your matters and ', { b: f.risks + ' open risk flags' }, ', the most serious on the ', { l: 'Bruiser Capital credit agreement', m: 'matter:credit' }, '.');
       return p;
     }
     function headline(f) { return f.dec ? (f.dec === 1 ? '1 decision needs you' : f.dec + ' decisions need you') : 'You’re all caught up'; }
