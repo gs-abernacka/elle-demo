@@ -205,7 +205,7 @@
     open({ eyebrow: 'Needs your decision', title: d.title, size: 'lg',
       body: '<p class="em-sub">' + mlink(d.matter) + '</p><h4 class="em-h">What Elle did</h4><p>' + esc(d.did) + '</p><h4 class="em-h">Why it needs you</h4><p>' + esc(d.why) + '</p>' +
         '<h4 class="em-h">Proposed change</h4><div class="em-diff"><div class="em-del">' + esc(d.before) + '</div><div class="em-ins">' + esc(d.after) + '</div></div>',
-      actions: [{ label: 'Approve', primary: true, onClick: function () { D.decisions = D.decisions.filter(function (x) { return x.id !== id; }); changed(); toast('Approved — Elle will apply the change and notify the team'); } },
+      actions: [{ label: 'Approve', primary: true, onClick: function () { D.decisions = D.decisions.filter(function (x) { return x.id !== id; }); D.handled.unshift(d); changed(); toast('Approved — Elle will apply the change and notify the team'); } },
         { label: 'Ask Elle why', href: asstHref('Why did you propose this change for ' + d.title + '?') }, { label: 'Not now' }] });
   };
 

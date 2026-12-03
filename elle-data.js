@@ -79,7 +79,15 @@ window.ELLE_DATA = (function () {
     { id: 'd3', title: 'Approve redlines v3', matter: 'msa', detail: '9 changes against the Commercial playbook',
       did: 'Elle applied six approved fallbacks and proposed alternatives for three clauses.',
       why: 'The counterparty’s indemnification cap of 2× fees is outside standard but within the approved fallback.',
-      before: 'Supplier’s total liability shall not exceed one (1) times the fees paid in the prior twelve months.', after: 'Supplier’s total liability shall not exceed two (2) times the fees paid in the prior twelve months, excluding liability arising from gross negligence.' }
+      before: 'Supplier’s total liability shall not exceed one (1) times the fees paid in the prior twelve months.', after: 'Supplier’s total liability shall not exceed two (2) times the fees paid in the prior twelve months, excluding liability arising from gross negligence.' },
+    { id: 'd4', title: 'Approve privilege log entries', matter: 'bruiser', detail: '94 likely privileged documents logged by Elle',
+      did: 'Elle screened 1,126 new documents for attorney involvement and drafted log entries for the 94 most likely to be privileged.',
+      why: 'Seventeen documents are borderline and Elle held them back for a human call.',
+      before: 'Log entry 88: [not drafted — needs attorney review]', after: 'Log entry 88: Email chain among counsel and client regarding settlement strategy; attorney-client privilege; withheld in full.' },
+    { id: 'd5', title: 'Confirm key terms summary', matter: 'licensing', detail: 'Royalty tiers conflict with the cover memo',
+      did: 'Elle extracted royalty tiers from Exhibit C and compared them with the cover memo’s summary.',
+      why: 'The two disagree on the second royalty tier, so the summary can’t be finalized without a decision.',
+      before: 'Tier 2: 4% of net sales above $5M (per cover memo).', after: 'Tier 2: 5% of net sales above $4M (per Exhibit C, which controls under §2.3).' }
   ];
 
   var projects = [
@@ -291,7 +299,8 @@ window.ELLE_DATA = (function () {
     { label: 'Skills', sub: 'Page', href: 'skills.html' }, { label: 'Library', sub: 'Page', href: 'library.html' }
   ];
 
-  return { matters: matters, decisions: decisions, projects: projects, reviews: reviews, COLUMN_POOLS: COLUMN_POOLS, DOC_POOLS: DOC_POOLS,
+  var handled = [];
+  return { matters: matters, decisions: decisions, handled: handled, projects: projects, reviews: reviews, COLUMN_POOLS: COLUMN_POOLS, DOC_POOLS: DOC_POOLS,
     auditEvents: auditEvents, walls: walls, connectors: connectors, skills: skills, skillTemplates: skillTemplates, suggestions: suggestions,
     recentRuns: recentRuns, resources: resources, librarySuggestions: librarySuggestions, sources: sources, notifications: notifications, pages: pages };
 })();

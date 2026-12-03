@@ -41,19 +41,24 @@
     }
     function decisions() {
       var box = q('#mDecisions');
-      box.innerHTML = D.decisions.length ? D.decisions.map(function (d) {
+      var pending = D.decisions.map(function (d) {
         var m = D.matters.filter(function (x) { return x.id === d.matter; })[0];
         return '<div class="dec-row"><div class="dec-main"><div class="cell-strong">' + esc(d.title) + '</div><div class="em-sub">' + esc(m.name) + ' · ' + esc(d.detail) + '</div></div>' +
           '<div class="dec-btns"><button class="btn" data-modal="decision:' + d.id + '">Review</button><button class="btn btn-primary" data-act="approve" data-id="' + d.id + '">Approve</button></div></div>';
-      }).join('') : '<p class="em-sub" style="padding:10px 4px;">You’re all caught up — nothing is waiting on you.</p>';
+      }).join('');
+      var done = D.handled.map(function (d) {
+        var m = D.matters.filter(function (x) { return x.id === d.matter; })[0];
+        return '<div class="dec-row handled"><div class="dec-main"><div class="cell-strong">' + esc(d.title) + '</div><div class="em-sub">' + esc(m.name) + ' · Elle is applying the change</div></div><span class="status-pill is-active">Approved</span></div>';
+      }).join('');
+      box.innerHTML = (pending || '<p class="em-sub" style="padding:10px 4px;">You’re all caught up — nothing is waiting on you.</p>') + done;
     }
     function activity() {
       var items = [];
       D.matters.forEach(function (m) { m.agents.forEach(function (a) { items.push({ m: m, a: a }); }); });
       q('#mActivity').innerHTML = items.map(function (it) {
         var done = it.a.pct >= 100;
-        return '<a href="#" class="act-row" data-modal="matter:' + it.m.id + '"><span class="act-dot' + (done ? ' done' : '') + '"></span><div style="flex:1;min-width:0;"><div class="cell-strong">' + esc(it.a.name) + ' <span class="em-sub">· ' + esc(it.m.name) + '</span></div>' +
-          '<div class="em-progress sm"><span style="width:' + Math.min(100, it.a.pct) + '%"></span></div></div><span class="em-sub act-note">' + (done ? 'Done' : esc(it.a.note)) + '</span></a>';
+        return '<a href="#" class="act-row" data-modal="matter:' + it.m.id + '"><span class="act-dot' + (done ? ' done' : '') + '"></span><div class="act-main"><div class="cell-strong">' + esc(it.a.name) + '</div>' +
+          '<div class="em-sub act-sub">' + esc(it.m.client) + ' · ' + (done ? 'Done' : esc(it.a.note)) + '</div><div class="em-progress sm"><span style="width:' + Math.min(100, it.a.pct) + '%"></span></div></div></a>';
       }).join('');
     }
     function table() {
@@ -135,7 +140,7 @@
     }
     on(document, 'click', '[data-act="regen"]', function (e) { e.preventDefault(); if (!sumBusy) summary(true); });
 
-    on(document, 'click', '[data-act="approve"]', function (e, b) { e.preventDefault(); var id = b.getAttribute('data-id'); D.decisions = D.decisions.filter(function (x) { return x.id !== id; }); E.toast('Approved — Elle will apply the change and notify the team'); document.dispatchEvent(new CustomEvent('elle:change')); });
+    on(document, 'click', '[data-act="approve"]', function (e, b) { e.preventDefault(); var id = b.getAttribute('data-id'); var dd = D.decisions.filter(function (x) { return x.id === id; })[0]; D.decisions = D.decisions.filter(function (x) { return x.id !== id; }); if (dd) D.handled.unshift(dd); E.toast('Approved — Elle will apply the change and notify the team'); document.dispatchEvent(new CustomEvent('elle:change')); });
     renders.push(stats, decisions, activity, table, function () { if (!sumBusy) summary(false); }); stats(); decisions(); activity(); table(); summary(true);
     askBar(function () { return 'Searched ' + D.matters.length + ' matters, their documents and Elle’s notes'; });
     setInterval(function () { var ch = false; D.matters.forEach(function (m) { m.agents.forEach(function (a) { if (a.pct < 100 && Math.random() < 0.5) { a.pct = Math.min(100, a.pct + 1); ch = true; } }); }); if (ch && !document.querySelector('.em-backdrop.show')) activity(); }, 3000);
