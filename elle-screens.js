@@ -81,18 +81,15 @@
       return { open: D.matters.filter(function (m) { return m.status !== 'Executed'; }).length, dec: D.decisions.length, running: running, risks: risks, near: nearestDue() };
     }
     function parts(f) {
-      var p = ['Since you were last here, ', { b: '1,126 new documents' }, ' arrived in ', { l: 'Bruiser Capital v. Reese Inc.', m: 'matter:bruiser' }, ', and Elle found three emails that contradict the March timeline. '];
-      p.push(f.dec ? { b: f.dec + (f.dec > 1 ? ' decisions' : ' decision') } : { b: 'Nothing' }, f.dec ? ' (prepared by Elle) are waiting on you. ' : ' is waiting on you right now. ');
-      if (f.near) p.push('The closest deadline is ', { b: f.near.due }, ' — ', { l: f.near.dueLabel.charAt(0).toLowerCase() + f.near.dueLabel.slice(1) + ' on ' + f.near.name.split(' — ')[0], m: 'matter:' + f.near.id }, '. ');
-      p.push('Elle has ', { b: f.running + (f.running === 1 ? ' agent' : ' agents') }, ' working across your matters and ', { b: f.risks + ' open risk flags' }, ', the most serious on the ', { l: 'Bruiser Capital credit agreement', m: 'matter:credit' }, '.');
+      var p = [{ b: '1,126 new documents' }, ' arrived in ', { l: 'Bruiser Capital v. Reese Inc.', m: 'matter:bruiser' }, ', and Elle found three emails that contradict the March timeline.'];
+      if (f.near) p.push(' The closest deadline is ', { b: f.near.due }, ' — ', { l: f.near.dueLabel.charAt(0).toLowerCase() + f.near.dueLabel.slice(1) + ' on ' + f.near.name.split(' — ')[0], m: 'matter:' + f.near.id }, '.');
       return p;
     }
-    function chips(f) {
+    function headline(f) { return f.dec ? (f.dec === 1 ? '1 decision needs you' : f.dec + ' decisions need you') : 'You’re all caught up'; }
+    function stats3(f) {
       var first = D.decisions[0];
-      return [['+1,126', 'documents added to Bruiser Capital v. Reese', 'matter:bruiser'],
-        [String(f.dec), f.dec === 1 ? 'decision waiting on you' : 'decisions waiting on you', first ? 'decision:' + first.id : 'notifications'],
-        [String(f.risks), 'open risk flags to review', 'matter:credit'],
-        [String(f.running), f.running === 1 ? 'agent working right now' : 'agents working right now', 'matter:bruiser']];
+      return [['+1,126', 'documents', 'matter:bruiser'], [String(f.dec), f.dec === 1 ? 'decision waiting' : 'decisions waiting', first ? 'decision:' + first.id : 'notifications'],
+        [String(f.risks), 'open risk flags', 'matter:credit'], [String(f.running), f.running === 1 ? 'agent working' : 'agents working', 'matter:bruiser']];
     }
     function tokensHtml(ps) {
       var out = [];
@@ -103,33 +100,30 @@
       });
       return out;
     }
-    function frame(status) {
-      return '<div class="ai-sum-head"><span class="ai-spark">' + SPARK + '</span><span>Since you were last here</span><span class="ai-meta">' + status + '</span><button type="button" class="ai-regen" data-act="regen" title="Regenerate" aria-label="Regenerate summary">' + REGEN + '</button></div>';
+    function eyebrow(meta, busy) {
+      return '<div class="eyebrow ai-eyebrow">' + SPARK + ' Since you were last here<span class="ai-meta">' + meta + '</span><button type="button" class="ai-regen" data-act="regen" title="Regenerate" aria-label="Regenerate summary"' + (busy ? ' disabled' : '') + '>' + REGEN + '</button></div>';
     }
     function summary(animate) {
-      var box = q('#mSummary'); if (!box) return;
+      var box = q('#mSumTop'); if (!box) return;
       clearInterval(sumTimer);
-      var f = facts(), toks = tokensHtml(parts(f)), reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function finish(final) {
-        var meta = final ? 'Updated just now' : '';
-        box.innerHTML = frame(meta) + '<div class="ai-sum-text">' + toks.join('') + '</div><div class="ai-chips">' +
-          chips(f).map(function (c, i) { return '<a href="#" class="ai-chip-stat" style="animation-delay:' + (animate && !reduce ? i * 90 : 0) + 'ms" data-modal="' + Elle.esc(c[2]) + '"><b>' + Elle.esc(c[0]) + '</b><span>' + Elle.esc(c[1]) + '</span></a>'; }).join('') + '</div>';
-        sumBusy = false;
+      var f = facts(), toks = tokensHtml(parts(f)), head = headline(f), reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function footer(delay) {
+        return '<div class="digest-footer ai-foot">' + stats3(f).map(function (c, i) { return '<a href="#" class="ai-stat" style="animation-delay:' + (delay ? i * 80 : 0) + 'ms" data-modal="' + Elle.esc(c[2]) + '"><b>' + Elle.esc(c[0]) + '</b> ' + Elle.esc(c[1]) + '</a>'; }).join('') + '</div>';
       }
-      if (!animate || reduce) { finish(true); return; }
+      function finish() { box.innerHTML = eyebrow('Updated just now') + '<h2 class="serif digest-headline">' + Elle.esc(head) + '</h2><p class="digest-body ai-sum-text">' + toks.join('') + '</p>' + footer(animate && !reduce); sumBusy = false; }
+      if (!animate || reduce) { finish(); return; }
       sumBusy = true;
       var steps = ['Reading ' + f.open + ' open matters…', 'Checking new documents in Vault…', 'Comparing deadlines and risk flags…'], si = 0;
-      box.innerHTML = frame('Working…') + '<div class="ai-reading"><div class="ai-reading-status"><span class="em-dot"></span><span id="aiStatus">' + steps[0] + '</span></div><div class="ai-shimmer" style="width:92%"></div><div class="ai-shimmer" style="width:78%"></div></div>';
-      var rb = q('.ai-regen', box); if (rb) rb.disabled = true;
+      box.innerHTML = eyebrow('Working…', true) + '<div class="ai-reading"><div class="ai-shimmer" style="width:46%;height:22px;margin-top:6px"></div><div class="ai-shimmer" style="width:92%"></div><div class="ai-shimmer" style="width:70%"></div><div class="ai-reading-status"><span class="em-dot"></span><span id="aiStatus">' + steps[0] + '</span></div></div>';
       sumTimer = setInterval(function () {
         si++;
         if (si < steps.length) { var st = q('#aiStatus'); if (st) st.textContent = steps[si]; return; }
         clearInterval(sumTimer);
-        box.innerHTML = frame('Writing…') + '<div class="ai-sum-text"></div>';
+        box.innerHTML = eyebrow('Writing…', true) + '<h2 class="serif digest-headline">' + Elle.esc(head) + '</h2><p class="digest-body ai-sum-text"></p>';
         var txt = q('.ai-sum-text', box), i = 0;
         sumTimer = setInterval(function () {
           i += 1; txt.innerHTML = toks.slice(0, i).join('') + '<span class="ai-caret"></span>';
-          if (i >= toks.length) { clearInterval(sumTimer); finish(true); }
+          if (i >= toks.length) { clearInterval(sumTimer); finish(); }
         }, 24);
       }, 520);
     }
