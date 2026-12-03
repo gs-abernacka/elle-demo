@@ -223,9 +223,6 @@
     on(host, 'click', '[data-act="sgx"]', function (e, b) { e.preventDefault(); D.suggestions = D.suggestions.filter(function (x) { return x.id !== b.getAttribute('data-id'); }); E.toast('Dismissed'); document.dispatchEvent(new CustomEvent('elle:change')); });
     on(q('#sGrid'), 'keydown', '.skill-card', function (e, c) { if (e.key === 'Enter') c.click(); });
     renders.push(stats, suggest, grid, autos, recent); stats(); suggest(); grid(); autos(); recent();
-    var form = q('.ask-bar'), inp = q('input[type=text]', form);
-    form.addEventListener('submit', function (e) { e.preventDefault(); M.builder({ prompt: inp.value.trim() }); });
-    qa('.ask-source-chip', form).forEach(function (c) { c.addEventListener('click', function (e) { e.preventDefault(); M.builder({ prompt: c.getAttribute('data-prompt') }); }); });
   }
 
   /* ================= LIBRARY ================= */
