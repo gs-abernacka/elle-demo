@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Library &middot; Elle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var wantsDark = saved === 'dark';
+    if (wantsDark) document.documentElement.classList.add('dark');
+  })();
+</script>
+</head>
+<body>
+<div class="app app-shell">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html" title="Elle">
+      <img src="img/logo-elle.svg" alt="Elle" width="287" height="110">
+    </a>
+    <nav class="side-nav">
+      <a class="side-nav-item" href="index.html" title="Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.99v2.51c0 3.3 0 4.95 1.025 5.975S6.7 21.5 10 21.5h4c3.3 0 4.95 0 5.975-1.025S21 17.8 21 14.5v-2.51c0-1.682 0-2.522-.356-3.25s-1.02-1.244-2.346-2.276l-2-1.555C14.233 3.303 13.2 2.5 12 2.5s-2.233.803-4.298 2.409l-2 1.555C4.375 7.496 3.712 8.012 3.356 8.74S3 10.308 3 11.99"/></svg>
+        <span>Home</span>
+      </a>
+      <div class="side-nav-divider"></div>
+      <a class="side-nav-item" href="assistant.html" title="Elle Assistant">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12.3403 9.51386L12.3414 10.0847C12.3428 10.7824 12.2487 11.3408 12.0592 11.7598C11.8824 12.1661 11.5722 12.4711 11.1286 12.675C10.685 12.8788 10.0573 13.0196 9.24556 13.0973L5.53567 13.466L5.54005 15.7304C5.54197 16.7199 6.3675 17.213 8.01665 17.2098C8.98077 17.208 9.69097 17.0988 10.1472 16.8822C10.6035 16.6657 10.8312 16.3418 10.8304 15.9104L10.829 15.1874C10.8284 14.8956 11.0819 14.7492 11.5893 14.7482C12.0967 14.7472 12.3507 14.8926 12.3513 15.1844L12.3523 15.7172C12.356 17.5947 10.9623 18.5362 8.17146 18.5416C6.83945 18.5441 5.8114 18.2861 5.08731 17.7674C4.37589 17.2486 4.01926 16.5072 4.01739 15.5431L4.00582 9.56805C4.00393 8.59125 4.38307 7.84839 5.14323 7.33949C5.91606 6.81787 7.01287 6.55569 8.43368 6.55294C9.76569 6.55036 10.7493 6.78949 11.3845 7.27032C12.0198 7.75115 12.3383 8.499 12.3403 9.51386ZM5.52775 9.37482L5.53309 12.134L9.10978 11.7655C9.80738 11.7007 10.2638 11.5603 10.479 11.3442C10.7069 11.1154 10.8203 10.6966 10.8191 10.0877L10.8177 9.36458C10.8168 8.88252 10.5877 8.51507 10.1306 8.26224C9.67337 8.00941 9.01346 7.88383 8.15083 7.8855C7.30088 7.88715 6.64781 8.01527 6.19161 8.26987C5.7481 8.52444 5.52681 8.89276 5.52775 9.37482Z" fill="currentColor"/><path d="M16.0195 14L15.909 14.2987C15.764 14.6904 15.6915 14.8863 15.5487 15.0292C15.4058 15.172 15.21 15.2445 14.8183 15.3895L14.5195 15.5L14.8183 15.6105C15.21 15.7555 15.4058 15.828 15.5487 15.9708C15.6915 16.1137 15.764 16.3096 15.909 16.7013L16.0195 17L16.13 16.7013C16.275 16.3096 16.3475 16.1137 16.4903 15.9708C16.6332 15.828 16.8291 15.7555 17.2208 15.6105L17.5195 15.5L17.2208 15.3895C16.8291 15.2445 16.6332 15.172 16.4903 15.0292C16.3475 14.8863 16.275 14.6904 16.13 14.2987L16.0195 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17.173 5.24129C17.292 4.91957 17.7471 4.91957 17.8661 5.24129L18.3997 6.68323C18.4745 6.88553 18.634 7.04503 18.8363 7.11988L20.2783 7.65345C20.6 7.77249 20.6 8.22753 20.2783 8.34657L18.8363 8.88014C18.634 8.955 18.4745 9.11449 18.3997 9.31679L17.8661 10.7587C17.7471 11.0804 17.292 11.0804 17.173 10.7587L16.6394 9.31679C16.5646 9.11449 16.4051 8.955 16.2028 8.88014L14.7608 8.34657C14.4391 8.22753 14.4391 7.7725 14.7608 7.65345L16.2028 7.11988C16.4051 7.04503 16.5646 6.88553 16.6394 6.68323L17.173 5.24129Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Elle Assistant</span>
+      </a>
+      <a class="side-nav-item" href="contracts.html" title="Elle Contracts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16.3333 14V9C16.3333 6.64297 16.3333 5.46447 15.6011 4.73223C14.8688 4 13.6903 4 11.3333 4H8C5.64297 4 4.46447 4 3.73223 4.73223C3 5.46447 3 6.64297 3 9V14C3 16.357 3 17.5355 3.73223 18.2677C4.46447 19 5.64297 19 8 19H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.3496 8H17.3496C18.7638 8 19.4709 8 19.9103 8.37175C20.3496 8.7435 20.3496 9.34182 20.3496 10.5385V17.3077C20.3496 18.2424 19.4542 19 18.3496 19C17.245 19 16.3496 18.2424 16.3496 17.3077V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.7127 9.25806L12.7135 9.69231C12.7145 10.2231 12.643 10.6478 12.4988 10.9665C12.3643 11.2756 12.1283 11.5077 11.7909 11.6627C11.4534 11.8178 10.976 11.9249 10.3585 11.984L7.53635 12.2644L7.53968 13.987C7.54114 14.7397 8.16913 15.1148 9.42364 15.1124C10.157 15.111 10.6973 15.0279 11.0444 14.8632C11.3915 14.6985 11.5647 14.4521 11.5641 14.1239L11.563 13.5739C11.5626 13.3519 11.7553 13.2406 12.1414 13.2398C12.5274 13.2391 12.7206 13.3497 12.721 13.5716L12.7218 13.977C12.7246 15.4052 11.6644 16.1213 9.5414 16.1254C8.52814 16.1274 7.7461 15.9311 7.19528 15.5365C6.65411 15.1419 6.38281 14.5779 6.38139 13.8445L6.37259 9.29928C6.37115 8.55622 6.65956 7.99113 7.23782 7.60401C7.82571 7.20721 8.66006 7.00777 9.74087 7.00568C10.7541 7.00372 11.5024 7.18562 11.9856 7.55139C12.4688 7.91716 12.7112 8.48605 12.7127 9.25806ZM7.53032 9.15229L7.53439 11.2512L10.2552 10.9709C10.7858 10.9216 11.133 10.8148 11.2968 10.6504C11.4701 10.4764 11.5564 10.1578 11.5555 9.69455L11.5544 9.1445C11.5537 8.77779 11.3795 8.49828 11.0317 8.30595C10.6839 8.11362 10.1819 8.01809 9.52571 8.01936C8.87915 8.02061 8.38236 8.11807 8.03533 8.31175C7.69795 8.5054 7.52961 8.78558 7.53032 9.15229Z" fill="currentColor"/></svg>
+        <span>Elle Contracts</span>
+      </a>
+      <a class="side-nav-item" href="counsel.html" title="Elle Counsel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5.82353 10.0833C5.82353 8.91667 6.76471 8.5 7.23529 8.5C8.17093 8.5 8.64706 9.25383 8.64706 10.0833C8.64706 12.0163 7.38292 13 5.82353 13C4.26414 13 3 11.433 3 9.5C3 7.567 4.26414 6 5.82353 6H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20C4 19.4477 4.34823 19 4.77778 19H17.2222C17.6518 19 18 19.4477 18 20V21C18 21.5523 17.6518 22 17.2222 22H4.77778C4.34823 22 4 21.5523 4 21V20Z" stroke="currentColor" stroke-width="1.5"/><path d="M18 6C18 4.58579 18 3.87868 17.6235 3.43934C17.2468 3 16.6407 3 15.4286 3H8.57143C7.35925 3 6.75315 3 6.37658 3.43934C6 3.87868 6 4.58579 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 13V19H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M19.3458 9.97311L19.3467 10.4487C19.3478 11.0299 19.2725 11.495 19.1207 11.8441C18.979 12.1825 18.7306 12.4367 18.3752 12.6065C18.0199 12.7763 17.5171 12.8935 16.8669 12.9582L13.8952 13.2654L13.8987 15.1517C13.9002 15.976 14.5615 16.3868 15.8825 16.3842C16.6548 16.3826 17.2237 16.2917 17.5891 16.1113C17.9546 15.9309 18.137 15.661 18.1364 15.3017L18.1352 14.6994C18.1348 14.4563 18.3378 14.3344 18.7443 14.3336C19.1507 14.3327 19.3542 14.4539 19.3546 14.6969L19.3555 15.1408C19.3584 16.7048 18.2421 17.4891 16.0065 17.4936C14.9395 17.4957 14.116 17.2807 13.536 16.8486C12.9662 16.4165 12.6805 15.7988 12.679 14.9957L12.6697 10.0182C12.6682 9.20452 12.9719 8.58569 13.5808 8.16175C14.1998 7.72723 15.0784 7.50882 16.2165 7.50653C17.2835 7.50438 18.0714 7.70359 18.5802 8.10414C19.0891 8.5047 19.3443 9.12768 19.3458 9.97311ZM13.8888 9.85727L13.8931 12.1558L16.7581 11.8488C17.3169 11.7949 17.6825 11.6779 17.8549 11.4979C18.0375 11.3073 18.1283 10.9584 18.1273 10.4511L18.1262 9.84875C18.1255 9.44717 17.942 9.14107 17.5758 8.93045C17.2095 8.71983 16.6809 8.61522 15.99 8.61661C15.3091 8.61798 14.786 8.72471 14.4206 8.9368C14.0653 9.14887 13.8881 9.45569 13.8888 9.85727Z" fill="currentColor"/></svg>
+        <span>Elle Counsel</span>
+      </a>
+      <div class="side-nav-divider"></div>
+      <a class="side-nav-item" href="matters.html" title="Matters">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><g stroke-linecap="round" stroke-linejoin="round"><path d="M2.001 8.5L2 13.997c-.001 3.3-.002 4.951 1.023 5.977S5.698 21 9 21h6c3.3 0 4.949 0 5.974-1.025S22 17.3 22 14.001l.001-5.501m-13.502-2c0-1.404 0-2.107.337-2.611a2 2 0 0 1 .551-.552C9.892 3 10.594 3 12 3c1.404 0 2.106 0 2.61.337a2 2 0 0 1 .553.552c.337.504.337 1.207.337 2.611"/><path d="M19.998 6.5h-16a2 2 0 0 0-2 2a4 4 0 0 0 4.001 4h11.999a4 4 0 0 0 4-4a2 2 0 0 0-2-2m-9.999 6v1c0 .465 0 .697.05.888a1.5 1.5 0 0 0 1.061 1.06c.191.052.424.052.889.052s.697 0 .888-.051a1.5 1.5 0 0 0 1.06-1.06c.052-.191.052-.424.052-.889v-1"/></g></svg>
+        <span>Matters</span>
+      </a>
+      <a class="side-nav-item" href="vault.html" title="Vault">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><g stroke-linecap="round" stroke-linejoin="round"><path d="M12 14v3.002M16.5 9V6.5a4.5 4.5 0 1 0-9 0V9"/><path d="M4.268 18.845c.225 1.67 1.608 2.979 3.292 3.056c1.416.065 2.855.099 4.44.099s3.024-.034 4.44-.1c1.684-.076 3.067-1.385 3.292-3.055c.147-1.09.268-2.207.268-3.345s-.121-2.255-.268-3.345c-.225-1.67-1.608-2.979-3.292-3.056A95 95 0 0 0 12 9c-1.585 0-3.024.034-4.44.1c-1.684.076-3.067 1.385-3.292 3.055C4.12 13.245 4 14.362 4 15.5s.121 2.255.268 3.345"/></g></svg>
+        <span>Vault</span>
+      </a>
+      <a class="side-nav-item" href="skills.html" title="Skills">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m5.226 11.33l6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686"/></svg>
+        <span>Skills</span>
+      </a>
+      <a class="side-nav-item active" href="library.html" title="Library">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><g stroke-linecap="round" stroke-linejoin="round"><path d="M20 22H6a2 2 0 0 1-2-2m0 0a2 2 0 0 1 2-2h12a2 2 0 0 0 2-2V2a2 2 0 0 1-2 2h-8c-2.828 0-4.243 0-5.121.879C4 5.757 4 7.172 4 10z"/><path d="M18.5 18s-1 .763-1 2s1 2 1 2M9 4v4"/></g></svg>
+        <span>Library</span>
+      </a>
+    </nav>
+  </aside>
+  <main class="main" style="max-width: 100%; padding: 0;">
+
+    <div class="topbar-app" style="justify-content: flex-end; padding: 20px 20px;">
+      <div class="topbar-right">
+        <button class="icon-btn-sm" title="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg></button>
+        <button class="icon-btn-sm" title="Notifications" style="position:relative;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g stroke-linejoin="round"><path stroke-linecap="round" d="M19 18V9.5a7 7 0 1 0-14 0V18m15.5 0h-17"/><path d="M13.5 20a1.5 1.5 0 0 1-1.5 1.5M10.5 20a1.5 1.5 0 0 0 1.5 1.5m0 0V20"/></g></svg>
+          <span style="position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:var(--acme-pink); border:1.5px solid var(--card-bg);"></span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 12a5 5 0 1 1-10.001 0a5 5 0 0 1 10 0m-4.874-8.75H12m.124 17.5H12m8.751-8.625V12m-17.5.125V12m15.025-6.099l-.088-.088M5.9 18.275l-.089-.088m12.287.089l.088-.089M5.724 5.901l.089-.088M12.25 3.25a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m0 17.5a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m8.5-8.5a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m-17.5 0a.25.25 0 1 1 0-.5a.25.25 0 0 1 0 .5m15.114-6.26a.25.25 0 1 1-.354-.354a.25.25 0 0 1 .354.353M5.989 18.362a.25.25 0 1 1-.354-.353a.25.25 0 0 1 .354.353m12.021.001a.25.25 0 1 1 .354-.354a.25.25 0 0 1-.354.354M5.636 5.99a.25.25 0 1 1 .353-.354a.25.25 0 0 1-.353.354"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><g><path d="M21.099 7.845a3.5 3.5 0 1 1-4.943-4.943m0 0a10.04 10.04 0 0 1 4.943 4.943A10 10 0 0 1 22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2c1.483 0 2.89.323 4.155.901Z"/><path d="M16 16a2 2 0 1 1-4 0a2 2 0 0 1 4 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.13 14h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0m2.874-6h-.124m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></svg>
+        </button>
+        <span class="avatar-topbar">SH</span>
+      </div>
+    </div>
+
+    <div class="main-inner" style="max-width: 78%; margin: 0 auto; padding: 20px 40px 60px 40px;">
+    <div class="product-hero">
+      <div class="product-hero-body">
+        <h1 class="serif" style="font-size:28px; font-weight:600;">Library</h1>
+        <p>Your firm&rsquo;s precedents, templates, and research memos &mdash; curated, searchable, and cited by Elle in every answer.</p>
+        <div style="display:flex; gap:10px;"><a class="btn btn-primary" href="assistant.html">Search Library with Elle</a><a class="btn" href="contracts.html">Browse clause library</a></div>
+      </div>
+    </div>
+
+    <div class="workflow-grid" style="margin-bottom: 24px;">
+      <a class="workflow-card" href="contracts.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Clause library</div><p class="desc">214 approved clauses with fallback positions.</p></a>
+      <a class="workflow-card" href="assistant.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Pleading &amp; motion templates</div><p class="desc">86 court-ready templates by jurisdiction.</p></a>
+      <a class="workflow-card" href="contracts.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Playbooks</div><p class="desc">12 firm playbooks Elle checks work against.</p></a>
+      <a class="workflow-card" href="assistant.html" style="text-decoration:none; color:inherit;"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="title">Research memos</div><p class="desc">340 memos and case-law digests.</p></a>
+    </div>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <div class="legend-row" style="margin-bottom: 4px;">
+        <h3 class="card-title">All resources</h3>
+        <p class="card-subtitle">Elle cites these automatically, so answers stay consistent with firm positions</p>
+      </div>
+      <div class="toolbar-row" style="margin-top:14px;">
+        <label class="search-field"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m17 17l4 4m-2-10a8 8 0 1 0-16 0a8 8 0 0 0 16 0"/></svg><input type="search" placeholder="Search the Library" aria-label="Search the Library"></label>
+        <div class="range-tabs"><button class="active" data-filter="all">All</button><button class="" data-filter="precedent">Precedents</button><button class="" data-filter="template">Templates</button><button class="" data-filter="playbook">Playbooks</button><button class="" data-filter="research">Research memos</button></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="tabular-review">
+          <thead><tr><th>Resource</th><th>Updated</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr data-filter-item data-group="template" data-href="contracts.html">
+              <td><div class="cell-strong">Mutual NDA &mdash; Firm Standard</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Template &middot; Commercial</div></td>
+              <td class="cell-muted">Jul 2026</td><td class="cell-muted">Cited 60&times;</td>
+            </tr>
+            <tr data-filter-item data-group="playbook" data-href="contracts.html">
+              <td><div class="cell-strong">Indemnification &mdash; Standard &amp; Fallback Positions</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Playbook &middot; Commercial</div></td>
+              <td class="cell-muted">Aug 2026</td><td class="cell-muted">Cited 51&times;</td>
+            </tr>
+            <tr data-filter-item data-group="playbook" data-href="contracts.html">
+              <td><div class="cell-strong">Limitation of Liability Playbook</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Playbook &middot; Commercial</div></td>
+              <td class="cell-muted">Aug 2026</td><td class="cell-muted">Cited 34&times;</td>
+            </tr>
+            <tr data-filter-item data-group="template" data-href="assistant.html">
+              <td><div class="cell-strong">Motion to Compel &mdash; Template</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Template &middot; Litigation</div></td>
+              <td class="cell-muted">Jul 2026</td><td class="cell-muted">Cited 27&times;</td>
+            </tr>
+            <tr data-filter-item data-group="template" data-href="assistant.html">
+              <td><div class="cell-strong">Notice of Deposition &mdash; Template</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Template &middot; Litigation</div></td>
+              <td class="cell-muted">Jun 2026</td><td class="cell-muted">Cited 19&times;</td>
+            </tr>
+            <tr data-filter-item data-group="precedent" data-href="assistant.html">
+              <td><div class="cell-strong">Trade Secret Misappropriation &mdash; Precedent Set</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Precedent &middot; IP</div></td>
+              <td class="cell-muted">Sep 2026</td><td class="cell-muted">Cited 23&times;</td>
+            </tr>
+            <tr data-filter-item data-group="research" data-href="assistant.html">
+              <td><div class="cell-strong">Change-of-Control Provisions &mdash; Research Memo</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Research memo &middot; Commercial</div></td>
+              <td class="cell-muted">Sep 2026</td><td class="cell-muted">Cited 12&times;</td>
+            </tr>
+            <tr data-filter-item data-group="research" data-href="assistant.html">
+              <td><div class="cell-strong">Spoliation Sanctions &mdash; Case Law Digest</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Research memo &middot; Litigation</div></td>
+              <td class="cell-muted">Aug 2026</td><td class="cell-muted">Cited 15&times;</td>
+            </tr>
+            <tr data-filter-item data-group="playbook" data-href="assistant.html">
+              <td><div class="cell-strong">Regulatory Inquiry Response Checklist</div><div class="cell-muted" style="font-size:12.5px; margin-top:2px;">Playbook &middot; Regulatory</div></td>
+              <td class="cell-muted">May 2026</td><td class="cell-muted">Cited 9&times;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-note">No resources match your search.</p>
+    </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="theme.js"></script>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.range-tabs button[data-filter]');
+  var input = document.querySelector('.search-field input');
+  var items = document.querySelectorAll('[data-filter-item]');
+  var empty = document.querySelector('.empty-note');
+  var current = 'all';
+  function apply() {
+    var q = (input ? input.value : '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (el) {
+      var ok = (current === 'all' || el.getAttribute('data-group') === current) &&
+               (!q || el.textContent.toLowerCase().indexOf(q) > -1);
+      el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.classList.toggle('show', shown === 0);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      current = t.getAttribute('data-filter');
+      apply();
+    });
+  });
+  if (input) input.addEventListener('input', apply);
+  document.querySelectorAll('tr[data-href]').forEach(function (r) {
+    r.addEventListener('click', function () { location.href = r.getAttribute('data-href'); });
+  });
+  document.querySelectorAll('.switch').forEach(function (s) {
+    s.addEventListener('click', function () {
+      s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    });
+  });
+})();
+</script>
+</body>
+</html>
