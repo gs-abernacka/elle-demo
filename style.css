@@ -1851,3 +1851,5 @@ html.dark .ai-sum { background: linear-gradient(135deg, rgba(219, 45, 116, .10),
 .ai-hero .ask-bar-box { background: color-mix(in srgb, var(--card-bg) 72%, transparent); }
 .ai-hero .ask-sources-row { margin-top: 12px; }
 @media (max-width: 700px) { .ai-hero { padding: 22px 20px; } }
+.ai-hero .ai-shimmer { background: linear-gradient(90deg, rgba(255, 255, 255, .55) 25%, rgba(255, 255, 255, .95) 50%, rgba(255, 255, 255, .55) 75%); background-size: 200% 100%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .5) inset; }
+html.dark .ai-hero .ai-shimmer { background: linear-gradient(90deg, rgba(255, 255, 255, .10) 25%, rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, .10) 75%); background-size: 200% 100%; box-shadow: none; }
